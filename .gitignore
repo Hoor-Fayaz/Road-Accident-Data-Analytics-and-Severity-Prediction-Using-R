@@ -1,6 +1,12 @@
-CNN_Models/*.keras
-YOLOv8_Accident_Model/*.pt
-YOLOv8_Severity_Model/*.pt
-videos/*.mp4
-__pycache__/
-*.pyc
+# RStudio & R session artifacts
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj.user
+
+# Large raw/cached intermediate files (keep tracked summaries & scripts)
+models/*.rds
+data/processed/*.rds
+reports/*_cache/
+notebooks/*_cache/

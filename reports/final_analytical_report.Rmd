@@ -1,0 +1,298 @@
+---
+title: "Road Accident Data Analytics, Statistical Risk Assessment and Predictive Modeling System"
+subtitle: "End-to-End Pure-R Data Science Analysis of UK DfT STATS19 Collisions (2023–2025)"
+author: "Data Science Project — Pure R Analytics Platform"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    theme: flatly
+    highlight: tango
+    toc: true
+    toc_depth: 3
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    number_sections: true
+    df_print: paged
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  out.width = "92%"
+)
+
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(readr)
+  library(knitr)
+  library(scales)
+})
+
+# Resolve project root cleanly whether knitted from reports/ or project root
+ROOT <- if (file.exists("../outputs/tables/ml_model_comparison_2025.csv")) ".." else "."
+t_path <- function(f) file.path(ROOT, "outputs", "tables", f)
+f_path <- function(f) file.path(ROOT, "outputs", "figures", f)
+
+# Load precomputed Phase 2-7 tables (ZERO rerunning or retraining)
+tbl_clean      <- read_csv(t_path("data_cleaning_summary.csv"), show_col_types = FALSE)
+tbl_sev        <- read_csv(t_path("eda_severity_distribution.csv"), show_col_types = FALSE)
+tbl_yr         <- read_csv(t_path("eda_temporal_yearly.csv"), show_col_types = FALSE)
+tbl_stat       <- read_csv(t_path("stat_hypothesis_tests_master.csv"), show_col_types = FALSE)
+tbl_cramers    <- read_csv(t_path("stat_cramers_v_ranking.csv"), show_col_types = FALSE)
+tbl_diff_ci    <- read_csv(t_path("stat_two_group_risk_differences_ci.csv"), show_col_types = FALSE)
+tbl_moran      <- read_csv(t_path("geo_global_morans_i_sensitivity.csv"), show_col_types = FALSE)
+tbl_lisa       <- read_csv(t_path("geo_lisa_cluster_summary.csv"), show_col_types = FALSE)
+tbl_gini       <- read_csv(t_path("geo_spatial_concentration_gini.csv"), show_col_types = FALSE)
+tbl_ml_2025    <- read_csv(t_path("ml_model_comparison_2025.csv"), show_col_types = FALSE)
+tbl_ml_val     <- read_csv(t_path("ml_validation_2023_vs_2024.csv"), show_col_types = FALSE)
+tbl_ml_sens    <- read_csv(t_path("ml_unknown_proxy_sensitivity_2025.csv"), show_col_types = FALSE)
+tbl_ml_imp     <- read_csv(t_path("ml_feature_importance_summary.csv"), show_col_types = FALSE)
+tbl_ml_meta    <- read_csv(t_path("ml_run_metadata.csv"), show_col_types = FALSE)
+```
+
+<style>
+.callout-box {
+  background: #EFF6FF;
+  border-left: 4px solid #1D4ED8;
+  padding: 12px 16px;
+  margin: 14px 0;
+  border-radius: 4px;
+  color: #1E3A8A;
+}
+.caution-box {
+  background: #FEF3C7;
+  border-left: 4px solid #D97706;
+  padding: 12px 16px;
+  margin: 14px 0;
+  border-radius: 4px;
+  color: #78350F;
+}
+h1, h2, h3 { color: #0F172A; }
+table { font-size: 13px; }
+</style>
+
+---
+
+# Executive Summary & Project Transformation
+
+This report presents a complete, reproducible, **100% Pure-R Data Science** analytics platform analyzing **306,710 police-reported personal-injury road collisions** across Great Britain from **2023 to 2025** using official **UK Department for Transport (DfT) STATS19 Open Data**.
+
+## Distinction from the Legacy CCTV Computer-Vision Project
+
+The original university prototype (*AI-Powered Road Accident Detection and Monitoring System*) was a Python computer-vision application using YOLOv8, CNN/ResNet50, OpenCV, and image/video streams. That legacy system was archived externally and completely replaced by a genuine structured-data analytics, statistical inference, spatial econometrics, machine learning, and interactive R Shiny platform built **exclusively in R (`R 4.6.1`)**—with zero Python, deep-learning vision models, or image/video processing.
+
+<div class="callout-box">
+<strong>Core Scientific Guardrails Maintained Throughout This Study:</strong><br/>
+1. <strong>Conditional Severity Scope:</strong> Predictive models estimate collision severity (<em>Slight</em>, <em>Serious</em>, <em>Fatal</em>) <em>conditional on a police-reported STATS19 collision having occurred</em>—they do <strong>not</strong> predict accident occurrence probability.<br/>
+2. <strong>Concentration ≠ Exposure-Adjusted Risk:</strong> STATS19 lacks traffic-volume, vehicle-kilometre, or population-at-risk denominators; high collision counts indicate volume concentration, not exposure-adjusted road danger.<br/>
+3. <strong>Association ≠ Causation:</strong> Statistical tests, Cramér's <em>V</em>, Multinomial Odds Ratios, and TreeSHAP values quantify predictive associations, not causal intervention effects.
+</div>
+
+---
+
+# Dataset Description, Provenance & Data Cleaning
+
+## Official Data Source & License
+- **Source:** UK Department for Transport (DfT) Road Safety Open Data — STATS19 Collision & Vehicle tables (`2023`, `2024`, `2025`) and the official `2025` Excel Data Guide codebook.
+- **License:** Open Government Licence v3.0 (OGL v3.0).
+- **Scale & Immutability:** `306,710` unique personal-injury collisions (`0` duplicate IDs; `34` harmonized raw columns enriched with collision-level vehicle summaries; `79` total columns after cleaning and feature engineering).
+  - Raw CSV MD5: `c76b8e8001631355369365a41d703994` (preserved unmodified)
+  - Cleaned CSV MD5: `9e523a3f08fee5d011894862e35a2893` (preserved unmodified)
+
+## Preprocessing & Data Quality Summary (Phase 3)
+
+All `306,710` original records were retained (`0` rows blindly dropped). Structural missingness in `junction_control` (`128,230` non-junction `NA`s plus `16,476` cross-field inconsistencies flagged in `flag_junction_inconsistency`) was resolved transparently as `"Not Applicable (Non-Junction)"` (`144,706` records), while `14` ungeocoded records (`has_valid_coordinates = FALSE`) and `38,996` structural `oldest_vehicle_age` `NA`s (binned via 8-level `vehicle_age_band`) were preserved without distortion.
+
+```{r tbl-cleaning}
+kable(tbl_clean, caption = "Table 1. Before-and-After Data Cleaning Comparison (UK STATS19 2023–2025).")
+```
+
+---
+
+# Exploratory Data Analysis (Phase 4)
+
+## Overall Severity Distribution & Annual Trends
+
+Across 2023–2025, `75.00%` (`230,037`) of recorded collisions were **Slight**, `23.54%` (`72,196`) were **Serious**, and `1.46%` (`4,477`) were **Fatal** (`25.00%` combined Killed or Seriously Injured, KSI).
+
+```{r tbl-yearly}
+tbl_yr %>%
+  select(any_of(c("year", "total_collisions", "fatal_count", "serious_count", "slight_count",
+                  "fatal_pct", "serious_pct", "slight_pct", "ksi_pct"))) %>%
+  kable(digits = 2, caption = "Table 2. Annual Recorded Collisions and Conditional Severity Shares (2023–2025).")
+```
+
+```{r fig-eda-overview, fig.cap="Figure 1. Overall Collision Severity Distribution and Annual Trends (Phase 4 EDA)."}
+knitr::include_graphics(f_path("01_severity_distribution.png"))
+```
+
+```{r fig-eda-hourly, fig.cap="Figure 2. Hourly Collision Distribution Comparing Weekdays vs. Weekends."}
+knitr::include_graphics(f_path("05_hourly_weekend_vs_weekday_and_ksi.png"))
+```
+
+```{r fig-eda-speed, fig.cap="Figure 3. Conditional Severity Composition Across Speed Limits and Environmental Factors."}
+knitr::include_graphics(f_path("09_road_type_and_speed_limit_risk.png"))
+```
+
+**Key EDA Findings:**
+- **Temporal Dynamics:** Total collision volume peaks sharply during weekday afternoon commutes (`15:00–18:00`), whereas conditional Fatal and KSI proportions peak during late-night and early-morning hours (`00:00–05:00`).
+- **Speed & Rural Context:** Conditional Fatal share rises steeply with posted speed limit (`20–30 mph` urban zones vs. `60–70 mph` rural carriageways), reflecting higher kinetic energy on impact.
+- **2024 STATS19 Schema Transition:** Between 2023 and 2025, `"Unknown"` codes in `junction_detail_clean` increased from `2.30%` to `8.01%` alongside a `+1.90 pp` rise in Serious share (`22.48%` → `24.81%`), while Fatal share remained stable (`1.46%` → `1.49%` → `1.43%`).
+
+---
+
+# Statistical Analysis (Phase 5)
+
+All categorical associations were tested using Pearson's Chi-square (with Monte Carlo $B = 10,000$ where Cochran/expected-cell thresholds required it) and **Benjamini–Hochberg FDR** correction applied within 5 predefined hypothesis families. Spearman rank correlations were restricted strictly to 5 numeric or genuinely ordinal pre-outcome variables.
+
+```{r tbl-cramers}
+tbl_cramers %>%
+  transmute(
+    Predictor = predictor_variable,
+    `Substantive n` = comma(n_substantive),
+    `Cramér's V (Substantive)` = round(cramers_v_substantive, 4),
+    `Cramér's V (Incl. Unknown)` = round(cramers_v_including_unknown, 4),
+    `Unknown Delta` = sprintf("%+.4f", unknown_inflation_delta),
+    Interpretation = modest_magnitude_interpretation
+  ) %>%
+  kable(caption = "Table 3. Cramér's V Effect-Size Ranking (Substantive Records vs. Including 'Unknown' Codes).")
+```
+
+```{r tbl-diff-ci}
+tbl_diff_ci %>%
+  transmute(
+    Contrast = contrast_label,
+    `Group 1 KSI (%)` = round(ksi_g1_cond_pct, 2),
+    `Group 2 KSI (%)` = round(ksi_g2_cond_pct, 2),
+    `KSI Diff (pp)` = sprintf("%+.2f", ksi_prop_diff_pp),
+    `95% CI (pp)` = sprintf("[%+.2f, %+.2f]", ksi_diff_ci_low_pp, ksi_diff_ci_high_pp),
+    `Cond. Prop. Ratio` = sprintf("%.2fx", ksi_cond_prop_ratio)
+  ) %>%
+  kable(caption = "Table 4. Conditional KSI Proportion Differences Among Recorded Collisions (95% CIs).")
+```
+
+```{r fig-stat-cramers, fig.cap="Figure 4. Cramér's V Effect Sizes and Conditional Proportion Contrasts (Phase 5)."}
+knitr::include_graphics(f_path("16_cramers_v_effect_size_ranking.png"))
+```
+
+**Statistical Conclusions:**
+- While large sample size (`n = 306,710`) renders all primary categorical associations highly statistically significant (`BH-FDR p < 0.001`), individual **Cramér's $V$ magnitudes are modest (`V <= 0.101`)**, confirming that no single road or environmental factor alone determines collision severity.
+- Conditional KSI proportions are markedly higher in rural vs. urban collisions, high-speed (`60–70 mph`) vs. low-speed (`20–30 mph`) zones, motorcycle-involved vs. non-motorcycle collisions, and unlit darkness vs. daylight.
+
+---
+
+# Geographical & Hotspot Analysis (Phase 6)
+
+All distance and lattice calculations were performed in **British National Grid (`EPSG:27700`, Transverse Mercator conformal projection, planar meters)**—never directly in longitude/latitude degrees. To avoid omitting low-volume rural land, Global Moran's $I$, Local Moran's $I$ (LISA, `nsim = 4,999`, BH-FDR $\alpha = 0.05$), and spatial Gini indices were computed over a **complete Great Britain land hexagonal lattice** (`3,040` `10 km` hexagons including `501` zero-collision cells, plus `5 km` and `20 km` resolution sensitivity checks). Empirical-Bayes smoothing was intentionally excluded due to the absence of exposure denominators.
+
+```{r tbl-moran}
+tbl_moran %>%
+  filter(grepl("Complete GB Lattice", hex_resolution), grepl("log10", count_variable)) %>%
+  transmute(
+    `Hex Resolution` = hex_resolution,
+    `Total Cells` = comma(total_hex_cells),
+    `Zero Cells` = comma(zero_collision_cells),
+    `Spatial Weights` = spatial_weights,
+    `Variable` = count_variable,
+    `Moran's I` = round(morans_I, 4),
+    `Perm. p` = permutation_p_value
+  ) %>%
+  head(8) %>%
+  kable(caption = "Table 5. Global Moran's I Sensitivity Across Complete Great Britain Hexagonal Lattices (EPSG:27700).")
+```
+
+```{r tbl-gini}
+tbl_gini %>%
+  transmute(
+    `Spatial Unit` = spatial_unit,
+    `Collision Subset` = collision_subset,
+    `Eligible Units` = comma(total_eligible_units),
+    `Zero Units` = comma(zero_count_units),
+    `Gini Index` = round(gini_coefficient, 4),
+    `Top 10% Share (%)` = round(share_in_top_10pct_units_pct, 2)
+  ) %>%
+  head(8) %>%
+  kable(caption = "Table 6. Spatial Concentration Gini Indices (Complete Lattice vs. Active-Only & 353 ONS Districts).")
+```
+
+```{r fig-geo-lisa, fig.cap="Figure 5. Complete Great Britain 10 km Hexagonal Lattice: Collision Density and LISA Hotspots (BH-FDR 5%)."}
+knitr::include_graphics(f_path("21_bng_hex_lisa_collision_clusters.png"))
+```
+
+**Spatial Findings:**
+- Strong positive spatial autocorrelation exists at `10 km` (`Global Moran's I = 0.7846` for `log10(1 + Total Collisions)`, `p = 0.001`), consistent across `5 km` and `20 km` resolutions and across Queen contiguity and `k-NN` (`k = 6, 8`) weights.
+- `374` LISA High–High hexagons (`12.3%` of GB land cells) account for **`63.78%` of all recorded collisions** (complete-lattice `Gini = 0.8087`), reflecting metropolitan road-network density. Projected DBSCAN ($3 \times 3$ sensitivity matrix across `250/500/1,000 m` and `minPts = 15/25/50`) confirmed a `4.1×` urban-vs-rural $k$-NN density gap (`519 m` vs. `2,132 m` median $k=25$ distance).
+
+---
+
+# Machine Learning & Predictive Modeling (Phase 7)
+
+## Leakage-Free Experimental Design
+- **Predictors (`21` strictly pre-outcome features, `0` `NA`s):** `58` columns were programmatically excluded, including post-outcome variables (`number_of_casualties`, `did_police_officer_attend_scene_of_accident`), IDs, coordinates, jurisdictional metadata (`police_force`, `district`), `year`, collinear rollups, and Phase-3 full-dataset scaled columns.
+- **Strict Temporal Split:** `2023–2024` (`n = 205,185`) served exclusively for stratified 5-fold CV tuning, fold-isolated `recipes` preprocessing, class-weight tempering ($\gamma \in \{0, 0.5, 0.75, 1.0\}$), inside-fold downsampling (`6:4:1`), and OOF decision-multiplier selection (`Slight = 1.0, Serious = 2.4, Fatal = 12.0`). The **`2025` holdout (`n = 101,525`)** was strictly isolated until final evaluation.
+
+## Untouched 2025 Holdout Test Performance (`B = 2,000` Stratified Bootstrap CIs)
+
+```{r tbl-ml-2025}
+tbl_ml_2025 %>%
+  transmute(
+    Model = model,
+    `Macro-F1 (95% CI)` = sprintf("%.3f (%.3f–%.3f)", macro_f1, macro_f1_ci_low, macro_f1_ci_high),
+    `Balanced Acc` = round(balanced_accuracy, 3),
+    `Fatal Prec` = round(fatal_precision, 3),
+    `Fatal Recall` = round(fatal_recall, 3),
+    `Fatal PR-AUC (95% CI)` = sprintf("%.4f (%.3f–%.3f)", fatal_pr_auc, fatal_pr_auc_ci_low, fatal_pr_auc_ci_high),
+    `Macro ROC-AUC` = round(macro_roc_auc, 3),
+    `Log-Loss` = round(log_loss, 3),
+    `Fatal ECE` = round(fatal_ece, 4)
+  ) %>%
+  kable(caption = "Table 7. Untouched 2025 Holdout Test Results Across All 10 Models & Baselines (n = 101,525; B = 2,000 Bootstrap CIs).")
+```
+
+```{r fig-ml-comp, fig.cap="Figure 6. 2025 Holdout Model Comparison with 95% Stratified Bootstrap Confidence Intervals (B = 2,000)."}
+knitr::include_graphics(f_path("26_ml_model_comparison_2025.png"))
+```
+
+```{r fig-ml-shap, fig.cap="Figure 7. Feature Importance: Random Forest (ranger) Permutation vs. XGBoost Exact TreeSHAP (Non-Causal Associations)."}
+knitr::include_graphics(f_path("29_ml_feature_importance_and_shap.png"))
+```
+
+```{r fig-ml-cal, fig.cap="Figure 8. Untouched 2025 Probability Calibration Curves and 2023–2024 CV Class-Weight Tempering Trade-Off."}
+knitr::include_graphics(f_path("30_ml_calibration_and_weight_tradeoff.png"))
+```
+
+## Multi-Objective Model Selection & Sensitivity Audit
+No single model is universally best across all criteria:
+- **Overall Macro-F1:** `XGBoost (Unweighted + OOF Threshold)` (`0.432`, 95% CI `[0.427, 0.437]`), significantly outperforming both `XGBoost (Weighted)` (`+0.0120`) and `XGBoost (Inside-Fold Downsampled)` (`+0.0086`) across `100%` of `2,000` paired bootstrap replicates.
+- **Fatal-Class Recall & Balanced Accuracy:** `Decision Tree (Weighted)` (`31.5%` Fatal recall at `5.1%` precision) and `XGBoost (Weighted, γ = 0.75)` (`30.2%` Fatal recall at `7.1%` precision; highest Balanced Accuracy `0.473`).
+- **Non-Trivial Fatal Precision:** `XGBoost (Inside-Fold Downsampled 6:4:1)` (`13.0%` precision — `9.1×` prevalence — at `9.1%` recall).
+- **Original Probability Estimation & Ranking:** `XGBoost (Unweighted)` (`Log-Loss = 0.589`, `Brier = 0.368`, empirical `Fatal ECE = 0.00078`, `Fatal PR-AUC = 0.0722` [`5.05×` prevalence], `Macro ROC-AUC = 0.712`). No post-hoc calibration model was fitted; OOF multipliers (`1.0 / 2.4 / 12.0`) adjust only hard-class triage decisions and are never presented as calibrated probabilities.
+- **Complete-Substantive-Record Sensitivity:** Removing the `17,930` (`17.66%`) `2025` records containing any `"Unknown"` code left `Macro-F1` virtually unchanged (`0.432 → 0.429`) and *improved* `Fatal PR-AUC` (`0.0722 → 0.0741`), while `"Unknown"` dummies accounted for only `3.10%` of Fatal and `8.03%` of Serious TreeSHAP—confirming physical crash variables (`speed_limit_clean`, `number_of_vehicles`, `primary_vehicle_type_clean`, `involves_motorcycle`, `urban_rural_clean`, `hour`, `light_conditions_clean`) drive discrimination.
+
+---
+
+# Interactive R Shiny Dashboard (Phase 8)
+
+A 7-page modular R Shiny application (`dashboard/app.R`) exposes all Phase 1–7 analytical results, interactive EDA filters, Leaflet `10 km` hexagonal LISA/density maps, ML model diagnostics, and a live pre-outcome `XGBoost` severity estimator that clearly separates **Original XGBoost Predicted Probabilities** from **OOF-Threshold-Adjusted Triage Classifications**. Launch from the project root via `shiny::runApp("dashboard")` or `Rscript main.R --dashboard`.
+
+---
+
+# Methodological Limitations & Conclusions
+
+<div class="caution-box">
+<strong>Key Limitations of UK STATS19 Analytics:</strong>
+<ul>
+  <li><strong>Absence of Exposure Denominators:</strong> Without traffic volume, vehicle-kilometres travelled, or population-at-risk denominators, neither spatial counts nor conditional severity models measure exposure-adjusted road-safety risk.</li>
+  <li><strong>Reporting Bias & Schema Drift:</strong> Slight collisions are under-reported, online self-reporting varies regionally, and the 2024 STATS19 modernization altered junction-detail coding and Serious/Slight shares.</li>
+  <li><strong>Extreme Minority Imbalance (1.43% Fatal):</strong> High Fatal recall (~30%) inherently entails modest precision (~7–10%), suitable for severity triage rather than deterministic fatality classification.</li>
+  <li><strong>Unobserved Crash-Physics Variables:</strong> Actual impact speed, seatbelt/helmet compliance, driver impairment, vehicle crashworthiness, and ambulance response time are not recorded in pre-outcome STATS19 fields, placing a natural ceiling on pre-outcome discrimination (Macro ROC-AUC ≈ 0.71).</li>
+</ul>
+</div>
+
+## Conclusions
+This project demonstrates a rigorous, transparent, end-to-end **Pure-R Data Science** workflow—from raw multi-year government open-data harmonization and structural missingness resolution, through family-wise FDR statistical inference and projected complete-lattice spatial econometrics, to leakage-audited temporal machine learning (`B = 2,000` bootstrap CIs, exact TreeSHAP) and an interactive 7-page R Shiny decision-support platform.

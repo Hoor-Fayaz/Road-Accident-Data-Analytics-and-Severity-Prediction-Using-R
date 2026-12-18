@@ -1,0 +1,26 @@
+var1,var2,hypothesis_family,pairwise_n,spearman_rho,p_value_raw,p_value_bh_fdr
+Collision Severity (Ordinal),Collision Severity (Ordinal),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,1,0,0
+Posted Speed Limit (mph),Collision Severity (Ordinal),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,0.08561,0,0
+Number of Vehicles,Collision Severity (Ordinal),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,-0.08865,0,0
+Oldest Vehicle Age (Yrs),Collision Severity (Ordinal),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,0.00324,0.09380714349921312,0.09380714349921312
+Collision Year,Collision Severity (Ordinal),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,0.02132,3.554217291618153e-32,5.077453273740219e-32
+Collision Severity (Ordinal),Posted Speed Limit (mph),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,0.08561,0,0
+Posted Speed Limit (mph),Posted Speed Limit (mph),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,1,0,0
+Number of Vehicles,Posted Speed Limit (mph),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,0.08734,0,0
+Oldest Vehicle Age (Yrs),Posted Speed Limit (mph),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,0.11842,0,0
+Collision Year,Posted Speed Limit (mph),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,-0.00986,4.705103009424099e-8,5.8813787617801236e-8
+Collision Severity (Ordinal),Number of Vehicles,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,-0.08865,0,0
+Posted Speed Limit (mph),Number of Vehicles,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,0.08734,0,0
+Number of Vehicles,Number of Vehicles,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,1,0,0
+Oldest Vehicle Age (Yrs),Number of Vehicles,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,0.16692,0,0
+Collision Year,Number of Vehicles,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,-0.00645,3.576773549682784e-4,3.974192832980871e-4
+Collision Severity (Ordinal),Oldest Vehicle Age (Yrs),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,0.00324,0.09380714349921312,0.09380714349921312
+Posted Speed Limit (mph),Oldest Vehicle Age (Yrs),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,0.11842,0,0
+Number of Vehicles,Oldest Vehicle Age (Yrs),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,0.16692,0,0
+Oldest Vehicle Age (Yrs),Oldest Vehicle Age (Yrs),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,1,0,0
+Collision Year,Oldest Vehicle Age (Yrs),Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,0.03051,3.558464878056499e-56,5.930774796760832e-56
+Collision Severity (Ordinal),Collision Year,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,0.02132,3.554217291618153e-32,5.077453273740219e-32
+Posted Speed Limit (mph),Collision Year,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,-0.00986,4.705103009424099e-8,5.8813787617801236e-8
+Number of Vehicles,Collision Year,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,-0.00645,3.576773549682784e-4,3.974192832980871e-4
+Oldest Vehicle Age (Yrs),Collision Year,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),267714,0.03051,3.558464878056499e-56,5.930774796760832e-56
+Collision Year,Collision Year,Family 5: Pairwise Spearman Correlations Among Numeric/Ordinal Variables (m = 10 Unique Pairs),306710,1,0,0

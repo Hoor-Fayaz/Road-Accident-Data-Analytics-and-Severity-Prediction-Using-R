@@ -1,0 +1,12 @@
+audit_metric,verified_value
+Total Cleaned Collision Records,"306,710"
+"Valid Geocoded Records (WGS84 & OSGR Present, Inside GB Bounds)","306,696 (99.9954%)"
+Ungeocoded Records Retained Without Coordinate Fabrication,14 (0.0046%)
+Ungeocoded Records Included in Administrative (District/Force) Analyses,14 / 14 (100% carry valid Local Authority District & Police Force)
+Projected CRS Used for All Distance & Spatial Weights Calculations,"EPSG:27700 (OSGB36 / British National Grid, planar meters)"
+BNG Easting Range (Meters),70537 m to 655160 m
+BNG Northing Range (Meters),10210 m to 1162591 m
+Cross-CRS Discrepancy (st_transform 4326->27700 vs Official OSGR): Median (m),0.244 m
+Cross-CRS Discrepancy: 99th Percentile (m),0.603 m
+"Cross-CRS Discrepancy: Maximum Across All 306,696 Points (m)",0.656 m
+Ungeocoded Records Breakdown by Police Force,South Wales (5); North Yorkshire (4); North Wales (2); Derbyshire (1); Merseyside (1); Thames Valley (1)

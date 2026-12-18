@@ -1,0 +1,19 @@
+target_points,eps_meters,minPts,n_clusters_detected,clustered_points,clustered_pct,noise_pct,largest_cluster_points,largest_cluster_share_of_all_pct,urban_share_within_clustered_pct,rural_clustered_pct_of_all_rural,clustered_ksi_cond_pct,noise_ksi_cond_pct
+"All Geocoded Collisions (N = 306,696)",250,15,1496,95065,31,69,33192,10.82,94.56,5.08,19.14,27.63
+"KSI Collisions Only (N = 76,668)",250,15,69,1964,2.56,97.44,140,0.18,99.19,0.05,100,5.93
+"All Geocoded Collisions (N = 306,696)",250,25,609,57778,18.84,81.16,18372,5.99,97.11,1.64,18.14,26.59
+"KSI Collisions Only (N = 76,668)",250,25,8,299,0.39,99.61,101,0.13,97.99,0.02,100,5.86
+"All Geocoded Collisions (N = 306,696)",250,50,155,21551,7.03,92.97,1906,0.62,98.98,0.22,17.73,25.55
+"KSI Collisions Only (N = 76,668)",250,50,0,0,0,100,0,0,NA,0,100,5.84
+"All Geocoded Collisions (N = 306,696)",500,15,1453,180158,58.74,41.26,60695,19.79,90.84,16.19,21.15,30.47
+"KSI Collisions Only (N = 76,668)",500,15,207,11445,14.93,85.07,4346,5.67,99.21,0.3,100,6.43
+"All Geocoded Collisions (N = 306,696)",500,25,794,137358,44.79,55.21,55300,18.03,94.9,6.87,20.26,28.84
+"KSI Collisions Only (N = 76,668)",500,25,57,5211,6.8,93.2,2162,2.82,99.25,0.13,100,6.12
+"All Geocoded Collisions (N = 306,696)",500,50,242,81101,26.44,73.56,40598,13.24,98.28,1.37,18.89,27.19
+"KSI Collisions Only (N = 76,668)",500,50,7,702,0.92,99.08,274,0.36,97.29,0.06,100,5.88
+"All Geocoded Collisions (N = 306,696)",1000,15,987,244466,79.71,20.29,80637,26.29,81.89,43.43,22.78,33.71
+"KSI Collisions Only (N = 76,668)",1000,15,345,33975,44.31,55.69,10213,13.32,94.7,5.91,100,7.93
+"All Geocoded Collisions (N = 306,696)",1000,25,631,220399,71.86,28.14,71010,23.15,86.99,28.14,22.12,32.35
+"KSI Collisions Only (N = 76,668)",1000,25,164,22358,29.16,70.84,8192,10.69,97.68,1.7,100,7.05
+"All Geocoded Collisions (N = 306,696)",1000,50,343,174861,57.01,42.99,65638,21.4,92.9,12.19,21.16,30.09
+"KSI Collisions Only (N = 76,668)",1000,50,33,9482,12.37,87.63,4837,6.31,99.12,0.27,100,6.34

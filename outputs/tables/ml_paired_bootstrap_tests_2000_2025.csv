@@ -1,0 +1,31 @@
+model_a,model_b,metric,mean_diff,ci_low,ci_high,prop_a_gt_b
+XGBoost (Weighted),Random Forest (Weighted),macro_f1,0.0038461443622495404,-8.588723831832859e-4,0.008799076913421317,0.9475
+XGBoost (Weighted),Random Forest (Weighted),bal_acc,0.056705970957876634,0.04950042972949197,0.06430055729256273,1
+XGBoost (Weighted),Random Forest (Weighted),fatal_pr_auc,0.0194733056409086,0.014467726471658185,0.025240613036578246,1
+XGBoost (Weighted),Random Forest (Weighted),serious_pr_auc,-0.0049024301476549926,-0.008321053118100467,-0.0016643457920905939,0.0015
+XGBoost (Weighted),Random Forest (Weighted),macro_roc_auc,0.011280105155626134,0.008804819157628227,0.013775301586612844,1
+XGBoost (Weighted),Multinomial Logistic (Weighted),macro_f1,0.022383982869672452,0.019212685068720592,0.02558327168819517,1
+XGBoost (Weighted),Multinomial Logistic (Weighted),bal_acc,0.023545598245793303,0.016825943573058104,0.030142520475108774,1
+XGBoost (Weighted),Multinomial Logistic (Weighted),fatal_pr_auc,0.01881534489237007,0.01412509883832498,0.024057111161727512,1
+XGBoost (Weighted),Multinomial Logistic (Weighted),serious_pr_auc,0.023496303303781232,0.02064716448104279,0.02631641550894399,1
+XGBoost (Weighted),Multinomial Logistic (Weighted),macro_roc_auc,0.03456441559521031,0.031675622664829935,0.03743189328448626,1
+XGBoost (Unweighted + OOF Threshold),XGBoost (Weighted),macro_f1,0.012023008340901652,0.008368112232002133,0.015568248209069975,1
+XGBoost (Unweighted + OOF Threshold),XGBoost (Weighted),bal_acc,-0.029262856776040284,-0.03508266473601541,-0.02334062295111424,0
+XGBoost (Unweighted + OOF Threshold),XGBoost (Weighted),fatal_pr_auc,0.0034585345721793166,0.0010337795350909187,0.00636515196209875,0.997
+XGBoost (Unweighted + OOF Threshold),XGBoost (Weighted),serious_pr_auc,0.0308944106794696,0.02724396046057309,0.03465642585882053,1
+XGBoost (Unweighted + OOF Threshold),XGBoost (Weighted),macro_roc_auc,0.010146508690109248,0.009081318516943193,0.01122824674689712,1
+XGBoost (Weighted),XGBoost (Inside-Fold Downsampled),macro_f1,-0.0034155267981934236,-0.008908557275645382,0.001958409555229428,0.106
+XGBoost (Weighted),XGBoost (Inside-Fold Downsampled),bal_acc,0.05699314749251223,0.05002511125084265,0.06406667133737799,1
+XGBoost (Weighted),XGBoost (Inside-Fold Downsampled),fatal_pr_auc,0.0014309291440087596,-9.621552458780183e-4,0.003961947875234182,0.8845
+XGBoost (Weighted),XGBoost (Inside-Fold Downsampled),serious_pr_auc,-0.014699681435685966,-0.017133363323379832,-0.0121732523454767,0
+XGBoost (Weighted),XGBoost (Inside-Fold Downsampled),macro_roc_auc,-0.00232249030460803,-0.003502923721793541,-0.0011704423557663771,0
+XGBoost (Unweighted + OOF Threshold),XGBoost (Inside-Fold Downsampled),macro_f1,0.008607481542708227,0.004230466572065007,0.012963297753784643,1
+XGBoost (Unweighted + OOF Threshold),XGBoost (Inside-Fold Downsampled),bal_acc,0.027730290716471945,0.022960688435528055,0.03245409439543574,1
+XGBoost (Unweighted + OOF Threshold),XGBoost (Inside-Fold Downsampled),fatal_pr_auc,0.004889463716188076,0.0019333873397218329,0.008445569055719844,0.999
+XGBoost (Unweighted + OOF Threshold),XGBoost (Inside-Fold Downsampled),serious_pr_auc,0.016194729243783634,0.013532183003484995,0.018963501221844713,1
+XGBoost (Unweighted + OOF Threshold),XGBoost (Inside-Fold Downsampled),macro_roc_auc,0.007824018385501216,0.006754428555641584,0.008942660163958685,1
+XGBoost (Unweighted),Multinomial Logistic (Unweighted),macro_f1,0.026579286804666598,0.024579484300612586,0.02846020941590215,1
+XGBoost (Unweighted),Multinomial Logistic (Unweighted),bal_acc,0.012031606834692921,0.010899445807983342,0.013111711826915519,1
+XGBoost (Unweighted),Multinomial Logistic (Unweighted),fatal_pr_auc,0.024395642245852205,0.018662392413493482,0.031168688759273314,1
+XGBoost (Unweighted),Multinomial Logistic (Unweighted),serious_pr_auc,0.023570519697027403,0.020538422564876497,0.026674921432115726,1
+XGBoost (Unweighted),Multinomial Logistic (Unweighted),macro_roc_auc,0.037808713540465166,0.0344820007425305,0.04126189695203112,1

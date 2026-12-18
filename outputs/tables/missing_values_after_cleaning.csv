@@ -1,0 +1,80 @@
+column_name,r_data_type,column_group,na_count_after,na_pct_after,raw_na_count,raw_na_pct,raw_implicit_unknown_count,status_note
+collision_index,character,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+collision_year,numeric,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+date,character,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+time,character,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+day_of_week,character,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+longitude,numeric,3. Preserved Original Raw Variable,14,0.0046,14,0.0046,0,14 un-geocoded collisions retained intentionally without fabricating coordinates (filtered via has_valid_coordinates in spatial maps).
+latitude,numeric,3. Preserved Original Raw Variable,14,0.0046,14,0.0046,0,14 un-geocoded collisions retained intentionally without fabricating coordinates (filtered via has_valid_coordinates in spatial maps).
+location_easting_osgr,numeric,3. Preserved Original Raw Variable,14,0.0046,14,0.0046,0,14 un-geocoded collisions retained intentionally without fabricating coordinates (filtered via has_valid_coordinates in spatial maps).
+location_northing_osgr,numeric,3. Preserved Original Raw Variable,14,0.0046,14,0.0046,0,14 un-geocoded collisions retained intentionally without fabricating coordinates (filtered via has_valid_coordinates in spatial maps).
+police_force,numeric,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+local_authority_ons_district,character,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+urban_or_rural_area,character,3. Preserved Original Raw Variable,8,0.0026,8,0.0026,11,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+collision_severity,character,1. Target Outcome (Y),0,0,0,0,0,Complete (0 missing values).
+number_of_vehicles,numeric,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+number_of_casualties,numeric,2. Post-Outcome Only (Excluded from ML - Leakage Guard),0,0,0,0,0,Complete (0 missing values).
+first_road_class,character,3. Preserved Original Raw Variable,6,0.002,6,0.002,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+road_type,character,3. Preserved Original Raw Variable,0,0,0,0,7698,Complete (0 missing values).
+speed_limit,numeric,3. Preserved Original Raw Variable,3,0.001,3,0.001,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+junction_detail,character,3. Preserved Original Raw Variable,17533,5.7165,17533,5.7165,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+junction_control,character,3. Preserved Original Raw Variable,138521,45.1635,138521,45.1635,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+pedestrian_crossing,character,3. Preserved Original Raw Variable,18152,5.9183,18152,5.9183,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+light_conditions,character,3. Preserved Original Raw Variable,22,0.0072,22,0.0072,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+weather_conditions,character,3. Preserved Original Raw Variable,0,0,0,0,8865,Complete (0 missing values).
+road_surface_conditions,character,3. Preserved Original Raw Variable,7031,2.2924,7031,2.2924,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+special_conditions_at_site,character,3. Preserved Original Raw Variable,15541,5.067,15541,5.067,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+carriageway_hazards,character,3. Preserved Original Raw Variable,15541,5.067,15541,5.067,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+did_police_officer_attend_scene_of_accident,character,2. Post-Outcome Only (Excluded from ML - Leakage Guard),0,0,0,0,0,Complete (0 missing values).
+police_force_name,character,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+local_authority_district_name,character,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+primary_vehicle_type,character,3. Preserved Original Raw Variable,1323,0.4314,1323,0.4314,0,Original raw variable preserved untouched; see corresponding *_clean column (0 NAs).
+involves_motorcycle,logical,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+involves_hgv,logical,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+involves_pedal_cycle,logical,3. Preserved Original Raw Variable,0,0,0,0,0,Complete (0 missing values).
+oldest_vehicle_age,numeric,3. Preserved Original Raw Variable,38996,12.7143,38996,12.7143,0,Original numeric age preserved with legitimate NAs (non-motor cycles / unrecorded DVLA age); clean feature provided in vehicle_age_band (0 NAs).
+accident_date,Date,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+collision_time,hms,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+accident_datetime,POSIXct,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+year,integer,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+month,integer,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+month_name,ordered,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+day_of_week_ordered,ordered,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+hour,integer,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+weekend_weekday,factor,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+time_of_day,ordered,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+season,ordered,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+is_rush_hour,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+has_valid_coordinates,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+junction_detail_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+flag_junction_inconsistency,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+junction_control_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+is_at_junction,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+weather_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+road_surface_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+light_conditions_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+road_type_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+first_road_class_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+urban_rural_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+pedestrian_crossing_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+special_conditions_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+carriageway_hazards_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+primary_vehicle_type_clean,character,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+vehicle_age_band,factor,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+flag_speed_limit_imputed,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+speed_limit_clean,numeric,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+speed_zone_category,ordered,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+vehicle_count_group,ordered,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+is_adverse_weather,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+is_wet_or_icy_surface,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+is_darkness,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+flag_multi_vehicle_outlier,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+flag_vintage_vehicle_outlier,logical,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+number_of_vehicles_zscore,numeric,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+number_of_vehicles_minmax,numeric,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+speed_limit_zscore,numeric,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+speed_limit_minmax,numeric,4. Cleaned / Derived Analytical & Pre-Outcome Feature,0,0,NA,NA,NA,Complete (0 missing values).
+target_severity,ordered,1. Target Outcome (Y),0,0,NA,NA,NA,Complete (0 missing values).
+target_ksi_binary,factor,1. Target Outcome (Y),0,0,NA,NA,NA,Complete (0 missing values).
+post_outcome_police_attended,character,2. Post-Outcome Only (Excluded from ML - Leakage Guard),0,0,NA,NA,NA,Complete (0 missing values).
+post_outcome_casualties,integer,2. Post-Outcome Only (Excluded from ML - Leakage Guard),0,0,NA,NA,NA,Complete (0 missing values).

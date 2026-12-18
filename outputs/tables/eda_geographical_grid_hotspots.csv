@@ -1,0 +1,31 @@
+lon_bin,lat_bin,total_collisions,fatal_count,ksi_count,ksi_rate_pct,dominant_district,dominant_police_force
+-0.15000000000000002,51.5,3324,10,702,21.12,Westminster,Metropolitan Police
+-0.1,51.5,3106,10,712,22.92,Southwark,Metropolitan Police
+-0.2,51.5,2582,9,548,21.22,Kensington and Chelsea,Metropolitan Police
+-0.05,51.5,2508,12,434,17.3,Tower Hamlets,Metropolitan Police
+-0.1,51.550000000000004,2294,8,398,17.35,Islington,Metropolitan Police
+-0.15000000000000002,51.45,2106,12,371,17.62,Wandsworth,Metropolitan Police
+-0.05,51.550000000000004,1955,10,320,16.37,Hackney,Metropolitan Police
+-0.1,51.400000000000006,1723,2,235,13.64,Croydon,Metropolitan Police
+-0.1,51.6,1677,8,210,12.52,Haringey,Metropolitan Police
+-0.1,51.45,1522,6,285,18.73,Lambeth,Metropolitan Police
+-0.2,51.550000000000004,1483,4,209,14.09,Camden,Metropolitan Police
+0.05,51.550000000000004,1406,4,163,11.59,Newham,Metropolitan Police
+-0.15000000000000002,51.550000000000004,1377,1,220,15.98,Camden,Metropolitan Police
+-0.05,51.6,1354,11,180,13.29,Haringey,Metropolitan Police
+-0,51.5,1312,7,220,16.77,Tower Hamlets,Metropolitan Police
+-0.25,51.550000000000004,1260,8,161,12.78,Brent,Metropolitan Police
+-0.05,51.45,1245,2,235,18.88,Lewisham,Metropolitan Police
+-0,51.550000000000004,1214,9,175,14.42,Newham,Metropolitan Police
+-0.2,51.45,1170,4,202,17.26,Wandsworth,Metropolitan Police
+-0,51.45,1157,2,209,18.06,Lewisham,Metropolitan Police
+-0.25,51.5,1128,3,215,19.06,Hammersmith and Fulham,Metropolitan Police
+0.1,51.550000000000004,1103,4,151,13.69,Barking and Dagenham,Metropolitan Police
+-1.9000000000000001,52.5,1078,8,213,19.76,Birmingham,West Midlands
+-1.1500000000000001,52.95,1023,8,229,22.39,Nottingham,Nottinghamshire
+-0.4,51.5,1011,6,141,13.95,Hounslow,Metropolitan Police
+-2.6,51.45,998,5,171,17.13,"Bristol, City of",Avon and Somerset
+-0.05,51.650000000000006,983,6,108,10.99,Enfield,Metropolitan Police
+-1.55,53.800000000000004,953,6,259,27.18,Leeds,West Yorkshire
+-0.15000000000000002,51.400000000000006,950,2,175,18.42,Merton,Metropolitan Police
+-1.75,53.800000000000004,930,9,246,26.45,Bradford,West Yorkshire

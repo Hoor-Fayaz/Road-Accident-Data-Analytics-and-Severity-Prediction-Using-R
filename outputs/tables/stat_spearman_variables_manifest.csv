@@ -1,0 +1,9 @@
+variable_label,source_column,measurement_scale,included_in_spearman,valid_n,justification
+Collision Severity (Ordinal),target_severity,Genuinely Ordinal (1=Slight < 2=Serious < 3=Fatal),TRUE,306710,Ordered statutory injury severity hierarchy; valid target for monotonic rank correlation.
+Posted Speed Limit (mph),speed_limit_clean,Quantitative Ratio/Discrete Numeric (20-70 mph),TRUE,306710,Physical statutory speed limit in miles per hour with natural numerical ordering.
+Number of Vehicles Involved,number_of_vehicles,Quantitative Discrete Count (1-26 vehicles),TRUE,306710,True integer count of vehicles involved in the collision.
+Oldest Vehicle Age (Years),oldest_vehicle_age,Quantitative Continuous/Integer Ratio (0-60 years),TRUE,267714,"Genuine physical vehicle age in years (pairwise complete motor-vehicle records n = 267,714; structural NAs preserved without fabrication)."
+Collision Year,year,Ordered Discrete Temporal Scale (2023 < 2024 < 2025),TRUE,306710,Monotonically ordered calendar year.
+"Urban/Rural, Weather, Road Type, Road Surface, Lighting, Junction, Vehicle Type","urban_rural_clean, weather_clean, etc.",Nominal Categorical (Multi-Category or Binary Nominal),FALSE,306710,EXCLUDED: Nominal categories lack intrinsic monotonic numerical rank; integer/0-1 encoding is arbitrary and analyzed properly via Chi-square & Cramer's V instead.
+"Hour of Day, Month, Day of Week","hour, month, day_of_week_ordered",Cyclical Clock / Calendar Scales,FALSE,306710,"EXCLUDED: Circular scales wrap at boundaries (23:00 -> 00:00; Dec -> Jan; Sun -> Mon), making monotonic linear rank correlation inappropriate."
+Number of Casualties & Police Scene Attendance,"post_outcome_casualties, post_outcome_police_attended",Post-Outcome Variables (Leakage Blacklist),FALSE,306710,EXCLUDED: Post-outcome variables strictly barred from predictor analyses to prevent data leakage.

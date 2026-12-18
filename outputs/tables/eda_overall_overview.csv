@@ -1,0 +1,19 @@
+metric,value
+Scope & Reporting Definition,Police-reported personal-injury road collisions in Great Britain (STATS19)
+Temporal Coverage,2023-01-01 to 2025-12-31 (3 full years)
+Total Calendar Days Covered,"1,096"
+Total Police-Reported Injury Collisions,"306,710"
+Geocoded Collisions (Valid Great Britain WGS84 Coordinates),"306,696 (99.9954%)"
+Intentionally Retained Ungeocoded Collisions,14 (0.0046%)
+Territorial Police Forces Covered,44
+Local Authority Districts Covered,353
+Mean Daily Injury Collisions (SD),279.8 (SD = 51.3)
+Median Daily Injury Collisions (IQR: Q1 - Q3),281 (IQR: 247 - 312)
+Minimum Daily Collisions (Date),102 (2024-12-25)
+Maximum Daily Collisions (Date),428 (2023-12-01)
+Fatal Collisions (Count & %),"4,477 (1.46%)"
+Serious Collisions (Count & %),"72,196 (23.54%)"
+Slight Collisions (Count & %),"230,037 (75.00%)"
+Combined KSI (Killed or Seriously Injured) Collisions (Count & %),"76,673 (25.00%)"
+Urban vs Rural Split (%),Urban: 66.76% | Rural: 33.23% | Unallocated: 0.006%
+Mean Vehicles Involved per Collision (Median; Range),1.82 (Median = 2; Range = 1 to 26)

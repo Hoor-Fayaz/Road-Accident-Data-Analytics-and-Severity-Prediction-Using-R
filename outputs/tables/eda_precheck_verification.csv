@@ -1,0 +1,9 @@
+verification_item,status,verified_detail
+1a. Unresolved Missing Values Across All 49 Active Cleaned/Derived Analytical & Target Columns,PASS,0 unresolved NAs across 51 active analytical columns
+1b. Intentionally Retained Missing Coordinates (longitude/latitude/OSGR) Distinguished via has_valid_coordinates,PASS,"14 ungeocoded rows retained (has_valid_coordinates == FALSE); 306,696 valid coordinate rows"
+1c. Intentionally Retained Raw oldest_vehicle_age NAs Distinguished from Complete vehicle_age_band,PASS,"38,996 raw oldest_vehicle_age NAs preserved; 0 NAs in vehicle_age_band"
+2a. Original junction_control Column Preserved Untouched,PASS,"138,521 raw NAs + 168,189 original control records preserved verbatim"
+2b. Cross-Field Non-Junction Reporting Inconsistencies Flagged in flag_junction_inconsistency,PASS,"16,476 cross-field inconsistent rows flagged TRUE"
+2c. Structural Non-Junctions Explicitly Labeled 'Not Applicable (Non-Junction)' in junction_control_clean,PASS,"144,706 structural non-junction rows labeled cleanly"
+3a. Post-Outcome Variables (Casualties & Police Attendance) Overlap with ELIGIBLE_PRE_OUTCOME_PREDICTOR_X,PASS,0 overlapping columns (strict zero-leakage boundary)
+3b. All Post-Outcome Variables Explicitly Partitioned as FORBIDDEN_POST_OUTCOME_LEAKAGE,PASS,"4/4 post-outcome columns isolated: number_of_casualties, post_outcome_casualties, did_police_officer_attend_scene_of_accident, post_outcome_police_attended"

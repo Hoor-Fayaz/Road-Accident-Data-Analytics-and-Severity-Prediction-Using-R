@@ -1,0 +1,18 @@
+item,value
+r_version,R version 4.6.1 (2026-06-24 ucrt)
+seed,2026
+train_rows_2023_2024,205185
+test_rows_2025,101525
+n_predictors_selected,21
+n_features_excluded,58
+bootstrap_replicates,2000
+complete_substantive_2025_n,83595
+has_unknown_2025_n,17930
+unk_shap_fatal_share_pct,3.10
+unk_shap_serious_share_pct,8.03
+raw_csv_md5,c76b8e8001631355369365a41d703994
+raw_csv_md5_match,TRUE
+cleaned_csv_md5,9e523a3f08fee5d011894862e35a2893
+cleaned_csv_md5_match,TRUE
+train_runtime_sec,6583.1
+eval_runtime_sec,763.1

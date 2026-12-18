@@ -1,0 +1,27 @@
+canonical_role,source_column,is_present,ml_role
+accident_id,collision_index,TRUE,Identifier (Excluded from ML)
+accident_year,collision_year,TRUE,Spatio-Temporal / Grouping Context
+accident_date,date,TRUE,Spatio-Temporal / Grouping Context
+accident_time,time,TRUE,Spatio-Temporal / Grouping Context
+day_of_week,day_of_week,TRUE,Spatio-Temporal / Grouping Context
+longitude,longitude,TRUE,Spatio-Temporal / Grouping Context
+latitude,latitude,TRUE,Spatio-Temporal / Grouping Context
+admin_district,local_authority_district_name,TRUE,Spatio-Temporal / Grouping Context
+police_force,police_force_name,TRUE,Spatio-Temporal / Grouping Context
+urban_rural,urban_or_rural_area,TRUE,Eligible Pre-Outcome Predictor
+severity,collision_severity,TRUE,Target Outcome (Y)
+num_vehicles,number_of_vehicles,TRUE,Eligible Pre-Outcome Predictor
+vehicle_type,primary_vehicle_type,TRUE,Eligible Pre-Outcome Predictor
+weather,weather_conditions,TRUE,Eligible Pre-Outcome Predictor
+road_surface,road_surface_conditions,TRUE,Eligible Pre-Outcome Predictor
+light_conditions,light_conditions,TRUE,Eligible Pre-Outcome Predictor
+road_type,road_type,TRUE,Eligible Pre-Outcome Predictor
+speed_limit,speed_limit,TRUE,Eligible Pre-Outcome Predictor
+road_class,first_road_class,TRUE,Eligible Pre-Outcome Predictor
+junction_detail,junction_detail,TRUE,Eligible Pre-Outcome Predictor
+junction_control,junction_control,TRUE,Eligible Pre-Outcome Predictor
+ped_crossing,pedestrian_crossing,TRUE,Eligible Pre-Outcome Predictor
+special_cond,special_conditions_at_site,TRUE,Eligible Pre-Outcome Predictor
+carriageway_haz,carriageway_hazards,TRUE,Eligible Pre-Outcome Predictor
+num_casualties,number_of_casualties,TRUE,Excluded (Post-Outcome Leakage Risk)
+police_attended,did_police_officer_attend_scene_of_accident,TRUE,Excluded (Post-Outcome Leakage Risk)

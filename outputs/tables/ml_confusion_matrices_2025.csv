@@ -1,0 +1,91 @@
+model,actual,predicted,n,row_total,row_pct
+Majority Baseline (All-Slight),Slight,Slight,74881,74881,100
+Majority Baseline (All-Slight),Serious,Slight,25191,25191,100
+Majority Baseline (All-Slight),Fatal,Slight,1453,1453,100
+Majority Baseline (All-Slight),Slight,Serious,0,74881,0
+Majority Baseline (All-Slight),Serious,Serious,0,25191,0
+Majority Baseline (All-Slight),Fatal,Serious,0,1453,0
+Majority Baseline (All-Slight),Slight,Fatal,0,74881,0
+Majority Baseline (All-Slight),Serious,Fatal,0,25191,0
+Majority Baseline (All-Slight),Fatal,Fatal,0,1453,0
+Stratified Prior Random Baseline,Slight,Slight,56620,74881,75.61330644622801
+Stratified Prior Random Baseline,Serious,Slight,18895,25191,75.00694692548926
+Stratified Prior Random Baseline,Fatal,Slight,1096,1453,75.4301445285616
+Stratified Prior Random Baseline,Slight,Serious,17122,74881,22.865613439991453
+Stratified Prior Random Baseline,Serious,Serious,5922,25191,23.508395855662737
+Stratified Prior Random Baseline,Fatal,Serious,326,1453,22.436338609772882
+Stratified Prior Random Baseline,Slight,Fatal,1139,74881,1.5210801137805319
+Stratified Prior Random Baseline,Serious,Fatal,374,25191,1.4846572188480012
+Stratified Prior Random Baseline,Fatal,Fatal,31,1453,2.1335168616655196
+Multinomial Logistic (Unweighted),Slight,Slight,74277,74881,99.19338684045351
+Multinomial Logistic (Unweighted),Serious,Slight,24351,25191,96.66547576515423
+Multinomial Logistic (Unweighted),Fatal,Slight,1371,1453,94.35650378527185
+Multinomial Logistic (Unweighted),Slight,Serious,602,74881,0.8039422550446709
+Multinomial Logistic (Unweighted),Serious,Serious,837,25191,3.322615219721329
+Multinomial Logistic (Unweighted),Fatal,Serious,81,1453,5.574673090158293
+Multinomial Logistic (Unweighted),Slight,Fatal,2,74881,0.002670904501809538
+Multinomial Logistic (Unweighted),Serious,Fatal,3,25191,0.011909015124449208
+Multinomial Logistic (Unweighted),Fatal,Fatal,1,1453,0.06882312456985547
+Multinomial Logistic (Weighted),Slight,Slight,59375,74881,79.29247739747065
+Multinomial Logistic (Weighted),Serious,Slight,16069,25191,63.788654678258105
+Multinomial Logistic (Weighted),Fatal,Slight,613,1453,42.188575361321405
+Multinomial Logistic (Weighted),Slight,Serious,11116,74881,14.84488722105741
+Multinomial Logistic (Weighted),Serious,Serious,6697,25191,26.58489142947878
+Multinomial Logistic (Weighted),Fatal,Serious,421,1453,28.974535443909154
+Multinomial Logistic (Weighted),Slight,Fatal,4390,74881,5.862635381471936
+Multinomial Logistic (Weighted),Serious,Fatal,2425,25191,9.62645389226311
+Multinomial Logistic (Weighted),Fatal,Fatal,419,1453,28.83688919476944
+Decision Tree (Weighted),Slight,Slight,57659,74881,77.00084133491806
+Decision Tree (Weighted),Serious,Slight,14815,25191,58.81068635623834
+Decision Tree (Weighted),Fatal,Slight,519,1453,35.71920165175499
+Decision Tree (Weighted),Slight,Serious,11650,74881,15.558018723040558
+Decision Tree (Weighted),Serious,Serious,7452,25191,29.581993569131832
+Decision Tree (Weighted),Fatal,Serious,476,1453,32.75980729525121
+Decision Tree (Weighted),Slight,Fatal,5572,74881,7.441139942041373
+Decision Tree (Weighted),Serious,Fatal,2924,25191,11.607320074629827
+Decision Tree (Weighted),Fatal,Fatal,458,1453,31.520991052993807
+Random Forest (Weighted),Slight,Slight,61113,74881,81.61349340954314
+Random Forest (Weighted),Serious,Slight,16164,25191,64.16577349053233
+Random Forest (Weighted),Fatal,Slight,635,1453,43.702684101858225
+Random Forest (Weighted),Slight,Serious,12804,74881,17.09913062058466
+Random Forest (Weighted),Serious,Serious,8440,25191,33.50402921678377
+Random Forest (Weighted),Fatal,Serious,678,1453,46.66207845836201
+Random Forest (Weighted),Slight,Fatal,964,74881,1.2873759698721972
+Random Forest (Weighted),Serious,Fatal,587,25191,2.330197292683895
+Random Forest (Weighted),Fatal,Fatal,140,1453,9.635237439779766
+XGBoost (Unweighted),Slight,Slight,73337,74881,97.93806172460303
+XGBoost (Unweighted),Serious,Slight,23113,25191,91.75102219046485
+XGBoost (Unweighted),Fatal,Slight,1196,1453,82.31245698554714
+XGBoost (Unweighted),Slight,Serious,1543,74881,2.0606028231460582
+XGBoost (Unweighted),Serious,Serious,2078,25191,8.248977809535152
+XGBoost (Unweighted),Fatal,Serious,257,1453,17.687543014452856
+XGBoost (Unweighted),Slight,Fatal,1,74881,0.001335452250904769
+XGBoost (Unweighted),Serious,Fatal,0,25191,0
+XGBoost (Unweighted),Fatal,Fatal,0,1453,0
+XGBoost (Weighted),Slight,Slight,57442,74881,76.71104819647174
+XGBoost (Weighted),Serious,Slight,14183,25191,56.301853836687705
+XGBoost (Weighted),Fatal,Slight,449,1453,30.901582931865107
+XGBoost (Weighted),Slight,Serious,13916,74881,18.584153523590764
+XGBoost (Weighted),Serious,Serious,8774,25191,34.82989956730578
+XGBoost (Weighted),Fatal,Serious,565,1453,38.88506538196834
+XGBoost (Weighted),Slight,Fatal,3523,74881,4.704798279937501
+XGBoost (Weighted),Serious,Fatal,2234,25191,8.8682465960065109
+XGBoost (Weighted),Fatal,Fatal,439,1453,30.21335168616655
+XGBoost (Inside-Fold Downsampled),Slight,Slight,63200,74881,84.4005822571814
+XGBoost (Inside-Fold Downsampled),Serious,Slight,16996,25191,67.46854035171292
+XGBoost (Inside-Fold Downsampled),Fatal,Slight,679,1453,46.730901582931864
+XGBoost (Inside-Fold Downsampled),Slight,Serious,11143,74881,14.88094443183184
+XGBoost (Inside-Fold Downsampled),Serious,Serious,7853,25191,31.173831924099876
+XGBoost (Inside-Fold Downsampled),Fatal,Serious,642,1453,44.18444597384721
+XGBoost (Inside-Fold Downsampled),Slight,Fatal,538,74881,0.7184733109867657
+XGBoost (Inside-Fold Downsampled),Serious,Fatal,342,25191,1.3576277241872097
+XGBoost (Inside-Fold Downsampled),Fatal,Fatal,132,1453,9.084652443220921
+XGBoost (Unweighted + OOF Threshold),Slight,Slight,59058,74881,78.86913903393385
+XGBoost (Unweighted + OOF Threshold),Serious,Slight,14845,25191,58.92977650748283
+XGBoost (Unweighted + OOF Threshold),Fatal,Slight,525,1453,36.13214039917412
+XGBoost (Unweighted + OOF Threshold),Slight,Serious,14490,74881,19.350703115610102
+XGBoost (Unweighted + OOF Threshold),Serious,Serious,9489,25191,37.66821483863284
+XGBoost (Unweighted + OOF Threshold),Fatal,Serious,689,1453,47.41913282863042
+XGBoost (Unweighted + OOF Threshold),Slight,Fatal,1333,74881,1.780157850456057
+XGBoost (Unweighted + OOF Threshold),Serious,Fatal,857,25191,3.402008653884324
+XGBoost (Unweighted + OOF Threshold),Fatal,Fatal,239,1453,16.448726772195457

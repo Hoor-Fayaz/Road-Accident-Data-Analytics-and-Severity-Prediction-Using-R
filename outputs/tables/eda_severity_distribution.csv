@@ -1,0 +1,4 @@
+collision_severity,count,percentage,urban_count,rural_count,rural_share_within_severity_pct
+Slight,230037,75.001,158552,71472,31.07
+Serious,72196,23.539,44569,27621,38.26
+Fatal,4477,1.46,1643,2834,63.3

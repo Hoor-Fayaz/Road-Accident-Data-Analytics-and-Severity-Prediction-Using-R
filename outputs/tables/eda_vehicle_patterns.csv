@@ -1,0 +1,27 @@
+dimension,category,total_collisions,share_of_dataset_pct,fatal_count,serious_count,slight_count,ksi_count,fatal_rate_pct,serious_rate_pct,slight_rate_pct,ksi_rate_pct,mean_vehicles_involved
+Primary Vehicle Category,Car / Taxi,161863,52.774,2106,33753,126004,35859,1.301,20.853,77.846,22.154,1.716
+Primary Vehicle Category,Motorcycle / Powered Two-Wheeler,50907,16.598,1033,16456,33418,17489,2.029,32.326,65.645,34.355,1.884
+Primary Vehicle Category,Pedal Cycle,44277,14.436,223,11301,32753,11524,0.504,25.523,73.973,26.027,1.949
+Primary Vehicle Category,Van / Light Goods (<=3.5t),24357,7.941,325,4654,19378,4979,1.334,19.107,79.558,20.442,2.071
+Primary Vehicle Category,Heavy Goods Vehicle (HGV),11743,3.829,566,2650,8527,3216,4.82,22.567,72.613,27.387,2.158
+Primary Vehicle Category,Bus or Coach,8696,2.835,125,1956,6615,2081,1.437,22.493,76.069,23.931,1.551
+Primary Vehicle Category,Other Motor / Agricultural / Tram,3544,1.155,85,945,2514,1030,2.398,26.665,70.937,29.063,1.903
+Primary Vehicle Category,Unspecified / Unlinked Vehicle,1323,0.431,14,481,828,495,1.058,36.357,62.585,37.415,1.023
+Number of Vehicles Involved,2 Vehicles,188505,61.46,1832,38107,148566,39939,0.972,20.215,78.813,21.187,2
+Number of Vehicles Involved,1 Vehicle (Single-Vehicle),91615,29.87,1993,27660,61962,29653,2.175,30.192,67.633,32.367,1
+Number of Vehicles Involved,3-4 Vehicles,24849,8.102,581,5934,18334,6515,2.338,23.88,73.782,26.218,3.169
+Number of Vehicles Involved,5+ Vehicles (Multi-Vehicle Pileup),1741,0.568,71,495,1175,566,4.078,28.432,67.49,32.51,5.685
+Oldest Vehicle Age Band,13-20 Years,88648,28.903,1358,19938,67352,21296,1.532,22.491,75.977,24.023,1.987
+Oldest Vehicle Age Band,8-12 Years,80931,26.387,1095,18225,61611,19320,1.353,22.519,76.128,23.872,1.886
+Oldest Vehicle Age Band,4-7 Years,52874,17.239,770,12263,39841,13033,1.456,23.193,75.351,24.649,1.771
+Oldest Vehicle Age Band,0-3 Years (New),32632,10.639,543,8227,23862,8770,1.664,25.211,73.125,26.875,1.623
+Oldest Vehicle Age Band,Unrecorded (DVLA Age Unavailable),24963,8.139,262,5856,18845,6118,1.05,23.459,75.492,24.508,1.284
+Oldest Vehicle Age Band,21+ Years (Older/Vintage),12629,4.118,376,3847,8406,4223,2.977,30.462,66.561,33.439,1.982
+Oldest Vehicle Age Band,Not Applicable / Unrecorded (Pedal Cycle Collision),10664,3.477,25,2447,8192,2472,0.234,22.946,76.819,23.181,2.016
+Oldest Vehicle Age Band,Not Applicable (Single Pedal Cycle),3369,1.098,48,1393,1928,1441,1.425,41.348,57.228,42.772,1
+Involves Motorcycle (TRUE/FALSE),FALSE,254988,83.137,3371,55412,196205,58783,1.322,21.731,76.947,23.053,1.802
+Involves Motorcycle (TRUE/FALSE),TRUE,51722,16.863,1106,16784,33832,17890,2.138,32.45,65.411,34.589,1.89
+Involves Heavy Goods Vehicle (TRUE/FALSE),FALSE,294967,96.171,3911,69546,221510,73457,1.326,23.578,75.097,24.903,1.803
+Involves Heavy Goods Vehicle (TRUE/FALSE),TRUE,11743,3.829,566,2650,8527,3216,4.82,22.567,72.613,27.387,2.158
+Involves Pedal Cycle (TRUE/FALSE),FALSE,259657,84.659,4216,60137,195304,64353,1.624,23.16,75.216,24.784,1.792
+Involves Pedal Cycle (TRUE/FALSE),TRUE,47053,15.341,261,12059,34733,12320,0.555,25.629,73.817,26.183,1.957

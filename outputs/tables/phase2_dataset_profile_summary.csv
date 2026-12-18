@@ -1,0 +1,13 @@
+metric,value
+Dataset Title,UK Road Safety Open Data (STATS19 Collisions + Vehicle Enrichment)
+Official Source Authority,UK Department for Transport (data.dft.gov.uk)
+License,Open Government Licence v3.0 (OGL)
+Coverage Period,2023 - 2024 - 2025
+Total Collision Records (Rows),"306,710"
+Total Attributes (Columns),34
+Complete Cases (Across Core Fields),"299,665"
+Overall Cell Missingness (%),2.42%
+Duplicate Collision IDs,0
+Fatal Collisions,"4,477"
+Serious Collisions,"72,196"
+Slight Collisions,"230,037"

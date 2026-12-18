@@ -1,0 +1,8 @@
+day_of_week_ordered,weekend_weekday,total_collisions,n_calendar_days,mean_daily_collisions,fatal_count,serious_count,ksi_rate_pct,fatal_rate_pct
+Monday,Weekday,42648,157,271.64,626,9748,24.325,1.468
+Tuesday,Weekday,45208,157,287.95,558,10094,23.562,1.234
+Wednesday,Weekday,46033,157,293.2,584,10558,24.204,1.269
+Thursday,Weekday,46556,156,298.44,620,10567,24.029,1.332
+Friday,Weekday,50373,156,322.9,729,11684,24.642,1.447
+Saturday,Weekend,41608,156,266.72,714,10626,27.254,1.716
+Sunday,Weekend,34284,157,218.37,646,8919,27.899,1.884

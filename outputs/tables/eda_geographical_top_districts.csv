@@ -1,0 +1,51 @@
+local_authority_district_name,police_force_name,total_collisions,geocoded_collisions,ungeocoded_retained,fatal_count,serious_count,ksi_count,ksi_rate_pct,centroid_lon,centroid_lat
+Birmingham,West Midlands,6802,6802,0,65,1294,1359,19.979,-1.8809,52.4797
+Leeds,West Yorkshire,4322,4322,0,38,1254,1292,29.894,-1.5469,53.8037
+Westminster,Metropolitan Police,3469,3469,0,11,728,739,21.303,-0.1554,51.5129
+North Yorkshire,North Yorkshire,3331,3327,4,98,820,918,27.559,-1.2951,54.119
+Bradford,West Yorkshire,3042,3042,0,31,865,896,29.454,-1.7887,53.811
+Croydon,Metropolitan Police,2973,2973,0,7,447,454,15.271,-0.0974,51.379
+Cornwall,Devon and Cornwall,2861,2861,0,58,604,662,23.139,-4.9148,50.3484
+Lambeth,Metropolitan Police,2856,2856,0,17,525,542,18.978,-0.1199,51.4596
+Wiltshire,Wiltshire,2855,2855,0,56,565,621,21.751,-1.9935,51.3076
+Tower Hamlets,Metropolitan Police,2849,2849,0,13,441,454,15.935,-0.0409,51.5181
+Southwark,Metropolitan Police,2825,2825,0,10,603,613,21.699,-0.0789,51.4826
+Enfield,Metropolitan Police,2756,2756,0,23,319,342,12.409,-0.0742,51.6394
+Liverpool,Merseyside,2625,2625,0,16,567,583,22.21,-2.9392,53.411
+Wandsworth,Metropolitan Police,2619,2619,0,10,450,460,17.564,-0.1769,51.4516
+Somerset,Avon and Somerset,2511,2511,0,61,501,562,22.382,-2.8396,51.0978
+Brent,Metropolitan Police,2479,2479,0,11,300,311,12.545,-0.2586,51.5544
+"Bristol, City of",Avon and Somerset,2403,2403,0,14,426,440,18.31,-2.5863,51.4606
+Barnet,Metropolitan Police,2397,2397,0,11,346,357,14.894,-0.2096,51.603
+Haringey,Metropolitan Police,2396,2396,0,6,308,314,13.105,-0.0984,51.59
+Ealing,Metropolitan Police,2386,2386,0,13,357,370,15.507,-0.3243,51.5205
+Newham,Metropolitan Police,2345,2345,0,15,318,333,14.2,0.0351,51.5316
+West Northamptonshire,Northamptonshire,2270,2270,0,45,376,421,18.546,-0.9534,52.2314
+Nottingham,Nottinghamshire,2265,2265,0,21,492,513,22.649,-1.17,52.964
+Lewisham,Metropolitan Police,2229,2229,0,4,377,381,17.093,-0.0235,51.4532
+Hackney,Metropolitan Police,2207,2207,0,12,361,373,16.901,-0.0674,51.5499
+"Bournemouth, Christchurch and Poole",Dorset,2109,2109,0,15,386,401,19.014,-1.8902,50.7379
+Manchester,Greater Manchester,2069,2069,0,25,668,693,33.494,-2.228,53.4622
+Camden,Metropolitan Police,2053,2053,0,7,299,306,14.905,-0.1501,51.5382
+Dorset (excluding Christchurch),Dorset,2023,2023,0,35,482,517,25.556,-2.2811,50.7709
+Hounslow,Metropolitan Police,2002,2002,0,11,385,396,19.78,-0.3593,51.4735
+"Kingston upon Hull, City of",Humberside,1978,1978,0,18,422,440,22.245,-0.3437,53.7594
+Buckinghamshire,Thames Valley,1974,1974,0,32,383,415,21.023,-0.7377,51.7051
+Kirklees,West Yorkshire,1959,1959,0,17,549,566,28.892,-1.7301,53.6677
+Hillingdon,Metropolitan Police,1892,1892,0,9,283,292,15.433,-0.437,51.5283
+Redbridge,Metropolitan Police,1868,1868,0,15,267,282,15.096,0.0702,51.5762
+Wakefield,West Yorkshire,1792,1792,0,26,516,542,30.246,-1.4219,53.6752
+Glasgow City,Police Scotland,1789,1789,0,29,650,679,37.954,-4.2627,55.858
+Sandwell,West Midlands,1788,1788,0,17,370,387,21.644,-2.0057,52.5112
+Bromley,Metropolitan Police,1777,1777,0,8,316,324,18.233,0.0276,51.3934
+East Riding of Yorkshire,Humberside,1777,1777,0,37,440,477,26.843,-0.4833,53.8513
+Kensington and Chelsea,Metropolitan Police,1769,1769,0,5,372,377,21.311,-0.1888,51.499
+Greenwich,Metropolitan Police,1766,1766,0,7,309,316,17.894,0.046,51.4755
+Cheshire East,Cheshire,1714,1714,0,33,399,432,25.204,-2.3375,53.1931
+Brighton and Hove,Sussex,1713,1713,0,8,450,458,26.737,-0.1453,50.8345
+Islington,Metropolitan Police,1673,1673,0,7,285,292,17.454,-0.1087,51.5455
+Hammersmith and Fulham,Metropolitan Police,1661,1661,0,4,321,325,19.567,-0.2176,51.4923
+Sheffield,South Yorkshire,1586,1586,0,25,475,500,31.526,-1.4647,53.3871
+Central Bedfordshire,Bedfordshire,1565,1565,0,25,343,368,23.514,-0.4705,51.972
+Havering,Metropolitan Police,1555,1555,0,17,207,224,14.405,0.208,51.5706
+Doncaster,South Yorkshire,1547,1547,0,30,505,535,34.583,-1.1212,53.5321

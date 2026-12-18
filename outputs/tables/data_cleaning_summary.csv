@@ -1,0 +1,17 @@
+comparison_dimension,before_cleaning,after_cleaning
+1. Total Collision Records (Rows),"306,710","306,710 (100.00% retained)"
+2. Demonstrably Invalid Records Excluded,0 detected,0 excluded
+3. Duplicate Collision IDs Removed,0,0 removed
+4. Exact Full-Row Duplicates Detected,0,0
+5. Coincident Spatio-Temporal Multi-Report Pairs Audited,3 pairs (distinct official collision_index IDs),Retained all official police collision IDs intact
+6. Total Columns (Raw vs Cleaned Enriched Dataset),34,79
+7. New Cleaned / Derived Analytical & ML Columns Added,0,45
+8. Total NA Cells Across Raw 34 Columns,"252,733 (2.42% of raw cells)","252,733 (preserved untouched inside original raw columns)"
+9. Total NA Cells Across Active Cleaned Analytical Columns (Excl. 14 Ungeocoded Coords),"252,733 raw NAs + 16,574 literal 'Unknown'/'Unallocated' strings",0 unexpected NAs across all cleaned analytical/categorical predictors (56 missing coord cells across 14 rows retained intentionally)
+10. Structural Missingness in junction_control Resolved ('Not Applicable (Non-Junction)'),"138,521 raw NAs (45.16%)","128,230 structural NAs + 16,476 non-junction conflicts -> 144,706 'Not Applicable (Non-Junction)'; 10,291 -> 'Unknown (Unrecorded Junction Control)' (0 NAs)"
+11. Cross-Field Non-Junction Control Inconsistencies Flagged & Harmonized,"16,476 unflagged cross-field conflicts","16,476 flagged in flag_junction_inconsistency & standardized"
+12. Ungeocoded Records Retained Safely (has_valid_coordinates == FALSE),14 rows with NA coordinates,14 rows retained (has_valid_coordinates = FALSE; valid district/date/severity preserved)
+13. Categorical Variables Harmonized (2023/2024 Synonyms & Implicit Unknowns),9 variables with inconsistent NA / 'Unknown' / 2023-2024 duplicate labels,9 cleaned *_clean variables standardized with explicit canonical levels (0 NAs)
+14. Numeric Variables Investigated for Outliers (Records Blindly Deleted),4 numeric variables uninspected,4 variables audited via Tukey IQR & 99.9th percentiles (0 records deleted; outlier flags added)
+15. Eligible Pre-Outcome ML Features Isolated (Zero Post-Outcome Leakage),Mixed with post-outcome casualties & police attendance,"Target (target_severity, target_ksi_binary) & Post-Outcome (post_outcome_*) strictly partitioned"
+16. Raw File Integrity Verification (MD5 Checksum Unchanged),c76b8e8001631355369365a41d703994,c76b8e8001631355369365a41d703994

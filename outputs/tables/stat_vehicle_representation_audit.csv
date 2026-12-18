@@ -1,0 +1,9 @@
+primary_vehicle_type_clean,total_collisions_assigned,share_of_dataset_pct,single_vehicle_collisions,multi_vehicle_collisions,multi_vehicle_pct_within_group,co_involves_motorcycle_n,co_involves_hgv_n,co_involves_pedal_cycle_n,ksi_prop_pct,fatal_prop_pct,representation_rule
+Car / Taxi,161863,52.774,65390,96473,59.6,0,0,0,22.154,1.301,"Priority 7: Collisions involving ONLY Car/Taxi vehicles (e.g., Car-only single-vehicle/pedestrian or multi-Car collisions)."
+Motorcycle / Powered Two-Wheeler,50907,16.598,9355,41552,81.62,50907,0,1221,34.355,2.029,Priority 2: Any collision involving >=1 Motorcycle/PTW without an HGV (includes Motorcycle+Car & solo Motorcycle crashes; 815 HGV+Motorcycle crashes sit in Priority 1).
+Pedal Cycle,44277,14.436,3369,40908,92.39,0,0,44277,26.027,0.504,"Priority 4: Collisions involving >=1 Pedal Cycle without HGV, Motorcycle, or Bus/Coach (predominantly Cycle+Car/Van or solo Cycle)."
+Van / Light Goods (<=3.5t),24357,7.941,5255,19102,78.43,0,0,0,20.442,1.334,"Priority 5: Collisions involving >=1 Van/LGV with Cars/Vans/Pedestrians only (no HGV, Motorcycle, Bus, or Cycle)."
+Heavy Goods Vehicle (HGV),11743,3.829,1461,10282,87.56,815,11743,761,27.387,4.82,"Priority 1 (Highest): Any collision involving >=1 HGV (includes mixed HGV+Car, HGV+Motorcycle [n=815], HGV+Cycle crashes)."
+Bus or Coach,8696,2.835,4612,4084,46.96,0,0,794,23.931,1.437,Priority 3: Collisions involving >=1 Bus/Coach without HGV or Motorcycle.
+Other Motor / Agricultural / Tram,3544,1.155,879,2665,75.2,0,0,0,29.063,2.398,Priority 6: Collisions involving agricultural/tram/other motor vehicles without higher-priority classes.
+Unspecified / Unlinked Vehicle,1323,0.431,1294,29,2.19,0,0,0,37.415,1.058,Unlinked: Collision record had no linked vehicle-type code in companion STATS19 Vehicle table.

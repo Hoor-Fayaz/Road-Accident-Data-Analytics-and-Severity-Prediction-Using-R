@@ -1,0 +1,35 @@
+column_name,r_data_type,non_missing_count,missing_count,missing_pct,n_unique,example_values,description,canonical_role,ml_role
+collision_index,character,306710,0,0,306710,2023170M20483 | 2023170M10633 | 2023170S11103,Unique national police-reported collision identifier (STATS19 key),accident_id,Identifier (Excluded from ML)
+collision_year,numeric,306710,0,0,3,2023 | 2024 | 2025,Calendar year in which the road collision occurred (2023-2025),accident_year,Spatio-Temporal / Grouping Context
+date,character,306710,0,0,1096,04/03/2023 | 16/04/2023 | 27/06/2023,Exact calendar date of collision (DD/MM/YYYY format in raw DfT release),accident_date,Spatio-Temporal / Grouping Context
+time,hms,306710,0,0,1440,12:10:00 | 20:54:00 | 09:30:00,24-hour local timestamp of collision (HH:MM),accident_time,Spatio-Temporal / Grouping Context
+day_of_week,character,306710,0,0,7,Saturday | Sunday | Tuesday,Day of the week on which the collision occurred,day_of_week,Spatio-Temporal / Grouping Context
+longitude,numeric,306696,14,0.005,252941,-1.210024 | -1.224443 | -1.329383,WGS84 geographic longitude coordinate (decimal degrees),longitude,Spatio-Temporal / Grouping Context
+latitude,numeric,306696,14,0.005,236103,54.565548 | 54.562855 | 54.561334,WGS84 geographic latitude coordinate (decimal degrees),latitude,Spatio-Temporal / Grouping Context
+location_easting_osgr,numeric,306696,14,0.005,184921,451177 | 450248 | 443464,British National Grid OSGR Easting coordinate (meters),auxiliary_feature,Auxiliary Context
+location_northing_osgr,numeric,306696,14,0.005,192470,519211 | 518901 | 518662,British National Grid OSGR Northing coordinate (meters),auxiliary_feature,Auxiliary Context
+police_force,numeric,306710,0,0,44,17 | 11 | 7,Reporting territorial UK police force numeric code,auxiliary_feature,Auxiliary Context
+local_authority_ons_district,character,306710,0,0,353,E06000002 | E06000004 | E06000005,ONS Local Authority District geographic code,auxiliary_feature,Auxiliary Context
+urban_or_rural_area,character,306702,8,0.003,4,Urban | Rural | Unallocated,ONS settlement classification of crash site (Urban vs Rural),urban_rural,Eligible Pre-Outcome Predictor
+collision_severity,character,306710,0,0,3,Slight | Serious | Fatal,"Statutory injury severity of collision: Fatal, Serious, or Slight",severity,Target Outcome (Y)
+number_of_vehicles,numeric,306710,0,0,19,1 | 2 | 3,Total count of vehicles involved in the collision,num_vehicles,Eligible Pre-Outcome Predictor
+number_of_casualties,numeric,306710,0,0,26,1 | 3 | 2,POST-OUTCOME ONLY: Total injured/fatal casualties (excluded from ML predictors),num_casualties,Excluded (Post-Outcome Leakage Risk)
+first_road_class,character,306704,6,0.002,7,Unclassified | A | C,"Functional highway classification (Motorway, A(M), A, B, C, Unclassified)",road_class,Eligible Pre-Outcome Predictor
+road_type,character,306710,0,0,6,Single carriageway | Roundabout | Dual carriageway,"Physical carriageway layout (Single/Dual Carriageway, Roundabout, One Way, Slip Road)",road_type,Eligible Pre-Outcome Predictor
+speed_limit,numeric,306707,3,0.001,7,30 | 60 | 20,Posted statutory speed limit at collision location (mph),speed_limit,Eligible Pre-Outcome Predictor
+junction_detail,character,289177,17533,5.716,7,Crossroads | T or staggered junction | Not at junction or within 20 metres,Geometric configuration of junction within 20 meters of crash (harmonized 2023-2025),junction_detail,Eligible Pre-Outcome Predictor
+junction_control,character,168189,138521,45.164,5,Give way or uncontrolled | Auto traffic signal | Authorised person,"Traffic control mechanism at junction (Auto Signal, Stop, Give Way, Uncontrolled)",junction_control,Eligible Pre-Outcome Predictor
+pedestrian_crossing,character,288558,18152,5.918,9,No physical crossing facility within 50m | Zebra crossing | Pedestrian phase at traffic signal,Pedestrian crossing infrastructure within 50 meters (harmonized 2023-2025),ped_crossing,Eligible Pre-Outcome Predictor
+light_conditions,character,306688,22,0.007,6,Daylight | Darkness - lights lit | Darkness - no lighting,Ambient daylight and street-lighting state at time of crash,light_conditions,Eligible Pre-Outcome Predictor
+weather_conditions,character,306710,0,0,9,Fine no high winds | Raining no high winds | Other,Prevailing meteorological condition at time of crash,weather,Eligible Pre-Outcome Predictor
+road_surface_conditions,character,299679,7031,2.292,6,Dry | Flood over 3cm. deep | Frost or ice,"Physical state of road surface (Dry, Wet/Damp, Frost/Ice, Snow, Flood)",road_surface,Eligible Pre-Outcome Predictor
+special_conditions_at_site,character,291169,15541,5.067,17,None | Oil or diesel | Mud,"Temporary site anomalies (Roadworks, Defective Signals/Surface, Oil/Mud)",special_cond,Eligible Pre-Outcome Predictor
+carriageway_hazards,character,291169,15541,5.067,13,None | Any animal in carriageway (except ridden horse) | Oil or diesel,Physical obstruction or hazard present in carriageway (harmonized 2023-2025),carriageway_haz,Eligible Pre-Outcome Predictor
+did_police_officer_attend_scene_of_accident,character,306710,0,0,3,No | Yes | No - accident was reported using a self completion  form (self rep only),POST-OUTCOME ONLY: Police scene attendance (excluded from ML predictors),police_attended,Excluded (Post-Outcome Leakage Risk)
+police_force_name,character,306710,0,0,44,Cleveland | Durham | Cheshire,Official UK territorial police force name (from DfT Excel Data Guide),police_force,Spatio-Temporal / Grouping Context
+local_authority_district_name,character,306710,0,0,353,Middlesbrough | Stockton-on-Tees | Darlington,Official Local Authority District administrative name (from DfT Excel Data Guide),admin_district,Spatio-Temporal / Grouping Context
+primary_vehicle_type,character,305387,1323,0.431,8,Bus or Coach | Motorcycle / Powered Two-Wheeler | Car / Taxi,Distinctive/primary vehicle category involved (aggregated from DfT Vehicle table),vehicle_type,Eligible Pre-Outcome Predictor
+involves_motorcycle,logical,306710,0,0,2,FALSE | TRUE,Logical indicator: TRUE if >=1 motorcycle/powered two-wheeler was involved,auxiliary_feature,Eligible Derived Pre-Outcome Predictor
+involves_hgv,logical,306710,0,0,2,FALSE | TRUE,Logical indicator: TRUE if >=1 Heavy Goods Vehicle (HGV) was involved,auxiliary_feature,Eligible Derived Pre-Outcome Predictor
+involves_pedal_cycle,logical,306710,0,0,2,FALSE | TRUE,Logical indicator: TRUE if >=1 pedal cycle was involved,auxiliary_feature,Eligible Derived Pre-Outcome Predictor
+oldest_vehicle_age,numeric,267714,38996,12.714,62,9 | 5 | 17,Age in years of the oldest involved vehicle (from DfT Vehicle table),auxiliary_feature,Eligible Derived Pre-Outcome Predictor

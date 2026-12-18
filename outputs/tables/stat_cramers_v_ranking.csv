@@ -1,0 +1,12 @@
+predictor_variable,n_substantive,n_levels_substantive,df_star,cohen_small_threshold,chisq_substantive,cramers_v_substantive,cramers_v_squared_pct,cramers_v_bias_corrected,cramers_v_including_unknown,unknown_inflation_delta,modest_magnitude_interpretation
+urban_rural_clean,306691,2,1,0.1,3131.14,0.101,1.021,0.101,0.0715,-0.0296,Small Effect Size (Modest Absolute Magnitude; Relatively Stronger Signal in Dataset)
+primary_vehicle_type_clean,305387,7,2,0.0707,4680.88,0.0875,0.766,0.0874,0.0884,9e-4,Small Effect Size (Modest Absolute Magnitude; Relatively Stronger Signal in Dataset)
+speed_zone_category,306710,4,2,0.0707,4139.5,0.0821,0.675,0.0821,0.0821,0,Small Effect Size (Modest Absolute Magnitude; Relatively Stronger Signal in Dataset)
+light_conditions_clean,306688,5,2,0.0707,1954.82,0.0565,0.319,0.0563,0.0565,0,Very Weak / Sub-Small Association (Modest Magnitude)
+road_type_clean,299012,5,2,0.0707,1290.9,0.0465,0.216,0.0463,0.0633,0.0169,Very Weak / Sub-Small Association (Modest Magnitude)
+time_of_day,306710,5,2,0.0707,1191.26,0.0441,0.194,0.0439,0.0441,0,Very Weak / Sub-Small Association (Modest Magnitude)
+junction_control_clean,296419,5,2,0.0707,956.12,0.0402,0.161,0.04,0.0628,0.0226,Very Weak / Sub-Small Association (Modest Magnitude)
+weekend_weekday,306710,2,1,0.1,373.71,0.0349,0.122,0.0348,0.0349,0,Very Weak / Sub-Small Association (Modest Magnitude)
+weather_consolidated,297845,7,2,0.0707,204.51,0.0185,0.034,0.018,0.0427,0.0241,Negligible (Trivial Magnitude; Significant Only Due to Large N)
+year,306710,3,2,0.0707,159.1,0.0161,0.026,0.0159,0.0161,0,Negligible (Trivial Magnitude; Significant Only Due to Large N)
+road_surface_clean,299679,5,2,0.0707,57.69,0.0098,0.01,0.0091,0.044,0.0342,Negligible (Trivial Magnitude; Significant Only Due to Large N)

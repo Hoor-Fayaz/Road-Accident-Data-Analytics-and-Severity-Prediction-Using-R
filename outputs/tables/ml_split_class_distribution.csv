@@ -1,0 +1,13 @@
+partition,target_severity,n,total,pct
+Holdout_Test_2025,Slight,74881,101525,73.7562
+Holdout_Test_2025,Serious,25191,101525,24.8126
+Holdout_Test_2025,Fatal,1453,101525,1.4312
+TrainVal_2023_2024,Slight,155156,205185,75.6176
+TrainVal_2023_2024,Serious,47005,205185,22.9086
+TrainVal_2023_2024,Fatal,3024,205185,1.4738
+TrainVal_2023_Only,Slight,79298,104258,76.0594
+TrainVal_2023_Only,Serious,23438,104258,22.4808
+TrainVal_2023_Only,Fatal,1522,104258,1.4598
+TrainVal_2024_Only,Slight,75858,100927,75.1613
+TrainVal_2024_Only,Serious,23567,100927,23.3505
+TrainVal_2024_Only,Fatal,1502,100927,1.4882

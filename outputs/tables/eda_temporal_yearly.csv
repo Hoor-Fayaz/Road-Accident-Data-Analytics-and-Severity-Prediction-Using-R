@@ -1,0 +1,4 @@
+dimension,category,total_collisions,share_of_dataset_pct,fatal_count,serious_count,slight_count,ksi_count,fatal_rate_pct,serious_rate_pct,slight_rate_pct,ksi_rate_pct,mean_vehicles_involved
+Year,2023,104258,33.992,1522,23438,79298,24960,1.46,22.481,76.059,23.941,1.821
+Year,2024,100927,32.906,1502,23567,75858,25069,1.488,23.351,75.161,24.839,1.818
+Year,2025,101525,33.101,1453,25191,74881,26644,1.431,24.813,73.756,26.244,1.812

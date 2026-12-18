@@ -1,0 +1,22 @@
+dimension,category,total_collisions,share_of_dataset_pct,fatal_count,serious_count,slight_count,ksi_count,fatal_rate_pct,serious_rate_pct,slight_rate_pct,ksi_rate_pct,mean_vehicles_involved
+Weather Conditions,Fine no high winds,245035,79.891,3714,58901,182420,62615,1.516,24.038,74.447,25.553,1.83
+Weather Conditions,Raining no high winds,35398,11.541,493,8303,26602,8796,1.393,23.456,75.151,24.849,1.782
+Weather Conditions,Other,9447,3.08,68,1917,7462,1985,0.72,20.292,78.988,21.012,1.758
+Weather Conditions,Unknown / Unrecorded,8865,2.89,19,995,7851,1014,0.214,11.224,88.562,11.438,1.737
+Weather Conditions,Raining + high winds,3230,1.053,81,809,2340,890,2.508,25.046,72.446,27.554,1.675
+Weather Conditions,Fine + high winds,2627,0.857,64,740,1823,804,2.436,28.169,69.395,30.605,1.748
+Weather Conditions,Fog or mist,1149,0.375,26,303,820,329,2.263,26.371,71.366,28.634,1.721
+Weather Conditions,Snowing no high winds,873,0.285,12,207,654,219,1.375,23.711,74.914,25.086,1.798
+Weather Conditions,Snowing + high winds,86,0.028,0,21,65,21,0,24.419,75.581,24.419,1.651
+Road Surface Conditions,Dry,220263,71.815,3140,52355,164768,55495,1.426,23.769,74.805,25.195,1.831
+Road Surface Conditions,Wet or damp,74611,24.326,1264,18157,55190,19421,1.694,24.336,73.97,26.03,1.788
+Road Surface Conditions,Unknown / Unrecorded,7031,2.292,4,553,6474,557,0.057,7.865,92.078,7.922,1.793
+Road Surface Conditions,Frost or ice,3737,1.218,44,858,2835,902,1.177,22.96,75.863,24.137,1.676
+Road Surface Conditions,Snow,546,0.178,8,137,401,145,1.465,25.092,73.443,26.557,1.791
+Road Surface Conditions,Flood (>3cm Deep),522,0.17,17,136,369,153,3.257,26.054,70.69,29.31,1.454
+Lighting Conditions,Daylight,218605,71.274,2665,49805,166135,52470,1.219,22.783,75.998,24.002,1.842
+Lighting Conditions,Darkness - lights lit,63949,20.85,921,15604,47424,16525,1.44,24.401,74.159,25.841,1.796
+Lighting Conditions,Darkness - no lighting,17005,5.544,770,5201,11034,5971,4.528,30.585,64.887,35.113,1.615
+Lighting Conditions,Darkness - lighting unknown,4902,1.598,71,965,3866,1036,1.448,19.686,78.866,21.134,1.725
+Lighting Conditions,Darkness - lights unlit,2227,0.726,50,614,1563,664,2.245,27.571,70.184,29.816,1.74
+Lighting Conditions,Unknown / Unrecorded,22,0.007,0,7,15,7,0,31.818,68.182,31.818,1.591

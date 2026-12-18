@@ -1,0 +1,13 @@
+kmeans_zone,method,collisions_assigned,share_of_gb_pct,ksi_collisions,fatal_collisions,observed_ksi_cond_pct,rural_share_pct,center_easting_m,center_northing_m,anchor_district,anchor_police_force
+3,"Projected K-Means (K = 12, EPSG:27700 Meters)",91491,29.83,17197,653,18.8,14.91,524113,184341,Westminster,Metropolitan Police
+1,"Projected K-Means (K = 12, EPSG:27700 Meters)",31270,10.2,9294,533,29.72,29.97,358324,400793,Liverpool,Lancashire
+5,"Projected K-Means (K = 12, EPSG:27700 Meters)",29894,9.75,8644,454,28.92,32.06,449977,421231,Leeds,West Yorkshire
+8,"Projected K-Means (K = 12, EPSG:27700 Meters)",27113,8.84,6675,513,24.62,33.21,406045,284450,Birmingham,West Midlands
+9,"Projected K-Means (K = 12, EPSG:27700 Meters)",22228,7.25,5952,252,26.78,43.13,567364,145525,Brighton and Hove,Kent
+10,"Projected K-Means (K = 12, EPSG:27700 Meters)",21838,7.12,5196,398,23.79,42.85,475318,325499,Nottingham,Nottinghamshire
+7,"Projected K-Means (K = 12, EPSG:27700 Meters)",19977,6.51,4839,251,24.22,47.33,438070,122660,"Bournemouth, Christchurch and Poole",Hampshire
+4,"Projected K-Means (K = 12, EPSG:27700 Meters)",17567,5.73,4543,349,25.86,50.98,330720,185096,Somerset,Avon and Somerset
+2,"Projected K-Means (K = 12, EPSG:27700 Meters)",13142,4.29,3819,245,29.06,58.48,593838,272613,East Suffolk,Norfolk
+12,"Projected K-Means (K = 12, EPSG:27700 Meters)",12172,3.97,5322,414,43.72,40.58,289415,695739,Glasgow City,Police Scotland
+11,"Projected K-Means (K = 12, EPSG:27700 Meters)",11627,3.79,3405,276,29.29,44.03,412676,547483,Newcastle upon Tyne,Northumbria
+6,"Projected K-Means (K = 12, EPSG:27700 Meters)",8377,2.73,1782,139,21.27,62.43,246009,72580,Cornwall,Devon and Cornwall

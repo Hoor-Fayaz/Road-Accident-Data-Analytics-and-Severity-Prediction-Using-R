@@ -1,0 +1,31 @@
+concentration_rank,cluster_id,parameter_regime,collision_count,ksi_count,fatal_count,observed_ksi_cond_pct,centroid_easting_m,centroid_northing_m,centroid_lon_wgs84,centroid_lat_wgs84,footprint_span_ew_m,footprint_span_ns_m,dominant_district,dominant_police_force,dominant_speed_limit_mph
+1,18,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",18372,3543,65,19.28,531185.5,181127.7,-0.11086,51.51384,19561,16856,Westminster,Metropolitan Police,20
+2,21,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",1565,222,5,14.19,531237,168402.8,-0.11485,51.39948,4540,10352,Croydon,Metropolitan Police,20
+3,38,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",886,123,2,13.88,527912.3,172079.3,-0.16128,51.43328,2831,5060,Wandsworth,Metropolitan Police,20
+4,24,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",763,100,3,13.11,531465.3,189298.1,-0.10378,51.58721,2156,3935,Haringey,Metropolitan Police,20
+5,5,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",651,149,6,22.89,456606.6,340418.2,-1.15879,52.95816,3527,2356,Nottingham,Nottinghamshire,30
+6,148,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",605,74,2,12.23,543134.8,183573.9,0.06222,51.53293,3197,3412,Newham,Metropolitan Police,30
+7,6,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",576,139,2,24.13,531322.8,104692.4,-0.13678,50.82688,2614,2717,Brighton and Hove,Sussex,20
+8,67,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",485,52,1,10.72,524667.3,184644.6,-0.20351,51.54693,2822,3536,Brent,Metropolitan Police,20
+9,131,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",466,50,2,10.73,534204.3,192757.7,-0.06295,51.61765,1775,3784,Enfield,Metropolitan Police,30
+10,36,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",448,93,2,20.76,527550,175493.6,-0.16526,51.46405,1751,2673,Wandsworth,Metropolitan Police,20
+11,30,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",405,74,1,18.27,537934,174852.8,-0.01612,51.45586,1748,3024,Lewisham,Metropolitan Police,20
+12,43,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",403,66,1,16.38,359097.7,173292.7,-2.59008,51.45713,2134,2049,"Bristol, City of",Avon and Somerset,20
+13,87,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",382,49,0,12.83,543166.6,185963.4,0.06365,51.5544,2436,2187,Redbridge,Metropolitan Police,30
+14,10,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",354,84,2,23.73,334901.6,390290.7,-2.98067,53.4054,1936,1472,Liverpool,Merseyside,30
+15,166,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",345,40,1,11.59,541076,184423.5,0.03289,51.54109,1852,2853,Newham,Metropolitan Police,20
+16,49,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",341,79,3,23.17,430200.1,433839.1,-1.54297,53.79998,2247,1701,Leeds,West Yorkshire,30
+17,83,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",287,51,2,17.77,524121.8,175477,-0.21459,51.46466,1180,2835,Wandsworth,Metropolitan Police,20
+18,44,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",283,50,2,17.67,508823.3,221450.3,-0.42042,51.88101,1869,1793,Luton,Bedfordshire,30
+19,85,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",266,54,2,20.3,529781.6,175361.6,-0.1332,51.46236,1629,1122,Lambeth,Metropolitan Police,20
+20,162,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",253,29,1,11.46,532438.2,168190.9,-0.09766,51.3973,1602,1230,Croydon,Metropolitan Police,30
+21,72,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",249,55,1,22.09,435146.3,335798.3,-1.47874,52.91846,1430,2296,Derby,Derbyshire,30
+22,80,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",249,39,0,15.66,521707.7,183425.1,-0.24659,51.53662,2082,1482,Brent,Metropolitan Police,30
+23,46,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",243,60,0,24.69,424832.6,564205,-1.61361,54.97185,1556,1539,Newcastle upon Tyne,Northumbria,30
+24,37,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",241,52,0,21.58,525765.7,174957.1,-0.19112,51.45963,2190,1682,Wandsworth,Metropolitan Police,20
+25,212,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",240,61,1,25.42,416386.3,433117.2,-1.75273,53.79411,1355,1709,Bradford,West Yorkshire,30
+26,1,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",238,56,2,23.53,508810.1,429067.2,-0.35149,53.74663,1763,1471,"Kingston upon Hull, City of",Humberside,30
+27,16,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",234,27,2,11.54,522232.8,184750.1,-0.23856,51.54841,2078,1148,Brent,Metropolitan Police,20
+28,32,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",225,30,3,13.33,538917.1,184236.8,0.00171,51.53994,1654,1498,Newham,Metropolitan Police,20
+29,218,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",225,35,3,15.56,512486.5,179946.4,-0.38059,51.50726,1378,1920,Ealing,Metropolitan Police,20
+30,52,"All Collisions: eps = 250 m, minPts = 25 (Parameter-Dependent Micro-Concentration)",219,28,3,12.79,521116.8,186007.9,-0.25421,51.55996,1795,1460,Brent,Metropolitan Police,30

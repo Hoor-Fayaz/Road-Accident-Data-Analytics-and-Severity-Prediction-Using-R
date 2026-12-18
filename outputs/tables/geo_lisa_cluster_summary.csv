@@ -1,0 +1,20 @@
+lisa_specification,total_spatial_units_tested,fdr_threshold_alpha,lisa_cluster,n_hex_units_bh_fdr,share_of_hex_units_pct,collisions_in_regime,share_of_gb_collisions_pct,ksi_in_regime,fatal_in_regime,observed_ksi_cond_pct,n_units_unadjusted_p05,n_units_bonferroni_p05
+log10(1 + Total Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,High-High (Concentration Core),374,12.3,195626,63.78,44843,1949,22.92,374,108
+log10(1 + Total Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,High-Low (Isolated Local Peak),1,0.03,18,0.01,8,1,44.44,1,0
+log10(1 + Total Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,Low-High (Low-Count Adjoining Peak),2,0.07,0,0,0,0,0,2,0
+log10(1 + Total Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,Low-Low (Sparse Rural Zone),525,17.27,557,0.18,310,37,55.66,525,108
+log10(1 + Total Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,Not Significant (BH-FDR >= 0.05),2138,70.33,110495,36.03,31507,2490,28.51,412,0
+log10(1 + KSI Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,High-High (Concentration Core),354,11.64,191334,62.39,44228,1928,23.12,354,120
+log10(1 + KSI Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,High-Low (Isolated Local Peak),2,0.07,37,0.01,17,3,45.95,2,0
+log10(1 + KSI Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,Low-High (Low-Count Adjoining Peak),3,0.1,58,0.02,12,1,20.69,3,0
+log10(1 + KSI Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,Low-Low (Sparse Rural Zone),482,15.86,460,0.15,262,29,56.96,482,67
+log10(1 + KSI Collisions) | 10km Complete GB Lattice (Queen Contiguity),3040,0.05,Not Significant (BH-FDR >= 0.05),2199,72.34,114807,37.43,32149,2516,28,387,0
+log10(1 + Total Collisions) | 10km Complete GB Lattice (k-NN k=6),3040,0.05,High-High (Concentration Core),406,13.36,200013,65.22,46179,2044,23.09,406,116
+log10(1 + Total Collisions) | 10km Complete GB Lattice (k-NN k=6),3040,0.05,High-Low (Isolated Local Peak),1,0.03,18,0.01,8,1,44.44,1,0
+log10(1 + Total Collisions) | 10km Complete GB Lattice (k-NN k=6),3040,0.05,Low-High (Low-Count Adjoining Peak),6,0.2,36,0.01,15,1,41.67,6,0
+log10(1 + Total Collisions) | 10km Complete GB Lattice (k-NN k=6),3040,0.05,Low-Low (Sparse Rural Zone),619,20.36,670,0.22,367,42,54.78,619,161
+log10(1 + Total Collisions) | 10km Complete GB Lattice (k-NN k=6),3040,0.05,Not Significant (BH-FDR >= 0.05),2008,66.05,105959,34.55,30099,2389,28.41,350,0
+log10(1 + Total Collisions) | 10km Active-Only Sensitivity (Queen Contiguity),2539,0.05,High-High (Concentration Core),225,8.86,165691,54.02,36571,1506,22.07,225,86
+log10(1 + Total Collisions) | 10km Active-Only Sensitivity (Queen Contiguity),2539,0.05,Low-High (Low-Count Adjoining Peak),2,0.08,43,0.01,21,1,48.84,2,0
+log10(1 + Total Collisions) | 10km Active-Only Sensitivity (Queen Contiguity),2539,0.05,Low-Low (Sparse Rural Zone),148,5.83,617,0.2,357,35,57.86,148,14
+log10(1 + Total Collisions) | 10km Active-Only Sensitivity (Queen Contiguity),2539,0.05,Not Significant (BH-FDR >= 0.05),2164,85.23,140345,45.76,39719,2935,28.3,454,0
