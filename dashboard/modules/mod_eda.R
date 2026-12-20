@@ -6,12 +6,13 @@ mod_eda_ui <- function(id) {
   ns <- NS(id)
   tagList(
     box(
-      title = "Interactive Collision Filters (All Charts Update Dynamically)",
+      title = tagList(icon("filter"), "Filter the crashes"),
       status = "primary", solidHeader = FALSE, width = 12, collapsible = TRUE,
+      p(class = "section-helper", "Pick any filters below — all four charts update instantly. Click Clear all filters to start over."),
       fluidRow(
         column(2, selectInput(ns("f_year"), "Year:", choices = c("All", "2023", "2024", "2025"), selected = "All")),
         column(2, selectInput(ns("f_month"), "Month:", choices = c("All", levels(ACCIDENTS_EDA$month_name)), selected = "All")),
-        column(2, selectInput(ns("f_urban"), "Location (Urban/Rural):",
+        column(2, selectInput(ns("f_urban"), "Area (Urban/Rural):",
                               choices = c("All", sort(unique(as.character(ACCIDENTS_EDA$urban_rural_clean)))), selected = "All")),
         column(3, selectInput(ns("f_road"), "Road Type:",
                               choices = c("All", sort(unique(as.character(ACCIDENTS_EDA$road_type_clean)))), selected = "All")),
@@ -23,32 +24,37 @@ mod_eda_ui <- function(id) {
                               choices = c("All", sort(unique(as.character(ACCIDENTS_EDA$light_conditions_clean)))), selected = "All")),
         column(4, selectInput(ns("f_veh"), "Primary Vehicle Type:",
                               choices = c("All", sort(unique(as.character(ACCIDENTS_EDA$primary_vehicle_type_clean)))), selected = "All")),
-        column(2, br(), actionButton(ns("reset_btn"), "Reset Filters", icon = icon("rotate-left"), class = "btn-default btn-block")),
-        column(2, br(), uiOutput(ns("filtered_badge")))
+        column(4, div(style = "margin-top: 23px;",
+                      actionButton(ns("reset_btn"), "Clear all filters", icon = icon("rotate-left"), class = "btn-default btn-block")))
+      ),
+      uiOutput(ns("filtered_badge"))
+    ),
+    fluidRow(
+      box(
+        title = tagList(icon("calendar-days"), "Crashes by Month & Severity"),
+        status = "info", width = 6,
+        p(class = "section-helper", "Shows which months have the most crashes (volume)."),
+        plotlyOutput(ns("plot_monthly"), height = "345px")
+      ),
+      box(
+        title = tagList(icon("clock"), "Time of Day: Weekday vs. Weekend"),
+        status = "info", width = 6,
+        p(class = "section-helper", "Weekdays spike at commute hours; weekends spread across midday."),
+        plotlyOutput(ns("plot_hourly"), height = "345px")
       )
     ),
     fluidRow(
       box(
-        title = "Monthly Recorded Collisions by Severity",
-        status = "info", width = 6,
-        plotlyOutput(ns("plot_monthly"), height = "340px")
+        title = tagList(icon("gauge-high"), "How Speed Limit Affects Severity (%)"),
+        status = "warning", width = 6,
+        p(class = "section-helper", "Higher speed limits mean a bigger share of Serious & Fatal crashes."),
+        plotlyOutput(ns("plot_speed_sev"), height = "355px")
       ),
       box(
-        title = "Hourly Collision Profile: Weekday vs. Weekend",
-        status = "info", width = 6,
-        plotlyOutput(ns("plot_hourly"), height = "340px")
-      )
-    ),
-    fluidRow(
-      box(
-        title = "Conditional Severity Composition (%) by Posted Speed Limit",
+        title = tagList(icon("layer-group"), "% Serious or Fatal (KSI) by Factor"),
         status = "warning", width = 6,
-        plotlyOutput(ns("plot_speed_sev"), height = "350px")
-      ),
-      box(
-        title = "Conditional KSI Share (%) by Pre-Outcome Factor",
-        status = "warning", width = 6,
-        selectInput(ns("factor_dim"), "Select Factor to Compare:",
+        p(class = "section-helper", "Pick a factor to see which groups are more severe when a crash occurs."),
+        selectInput(ns("factor_dim"), "Compare across:",
                     choices = c(
                       "Primary Vehicle Type" = "primary_vehicle_type_clean",
                       "Weather Condition"    = "weather_clean",
@@ -56,7 +62,7 @@ mod_eda_ui <- function(id) {
                       "Road Surface"         = "road_surface_clean",
                       "Road Type"            = "road_type_clean"
                     ), selected = "primary_vehicle_type_clean"),
-        plotlyOutput(ns("plot_factor_ksi"), height = "290px")
+        plotlyOutput(ns("plot_factor_ksi"), height = "270px")
       )
     )
   )
@@ -88,26 +94,56 @@ mod_eda_server <- function(id) {
 
     output$filtered_badge <- renderUI({
       n_f <- nrow(filtered_df())
+      total_n <- nrow(ACCIDENTS_EDA)
+      pct_match <- 100 * n_f / total_n
+      filter_labels <- c(
+        if (!is.null(input$f_year) && input$f_year != "All") paste("Year:", input$f_year) else NULL,
+        if (!is.null(input$f_month) && input$f_month != "All") paste("Month:", input$f_month) else NULL,
+        if (!is.null(input$f_urban) && input$f_urban != "All") paste("Area:", input$f_urban) else NULL,
+        if (!is.null(input$f_road) && input$f_road != "All") paste("Road:", input$f_road) else NULL,
+        if (!is.null(input$f_weather) && input$f_weather != "All") paste("Weather:", input$f_weather) else NULL,
+        if (!is.null(input$f_light) && input$f_light != "All") paste("Lighting:", input$f_light) else NULL,
+        if (!is.null(input$f_veh) && input$f_veh != "All") paste("Vehicle:", input$f_veh) else NULL
+      )
+      filter_summary <- if (length(filter_labels) > 0) {
+        paste(filter_labels, collapse = "  ·  ")
+      } else {
+        "No filters active — showing all recorded collisions."
+      }
       div(
-        style = "padding: 7px 10px; background: #EFF6FF; border-radius: 5px; text-align: center; font-weight: 600; color: #1E3A8A; border: 1px solid #BFDBFE;",
-        sprintf("Matched: %s", comma(n_f))
+        class = "filter-status",
+        div(
+          class = "filter-status-top",
+          div(
+            class = "filter-status-count",
+            icon("database"),
+            tags$strong(sprintf("%s of %s collisions", comma(n_f), comma(total_n))),
+            span(class = "filter-pct-pill", sprintf("%.1f%% match", pct_match))
+          ),
+          div(class = "filter-status-detail", filter_summary)
+        ),
+        div(
+          class = "filter-bar-track",
+          div(class = "filter-bar-fill", style = sprintf("width: %.1f%%;", max(if (n_f > 0) 1.5 else 0, pct_match)))
+        )
       )
     })
 
     output$plot_monthly <- renderPlotly({
       d <- filtered_df()
-      validate(need(nrow(d) > 0, "No collisions match the current filter combination. Click 'Reset Filters' to widen your selection."))
+      validate(need(nrow(d) > 0, "No collisions match the current filter combination. Click 'Clear all filters' to widen your selection."))
       agg <- d %>% count(month_name, target_severity)
       plot_ly(
         agg, x = ~month_name, y = ~n, color = ~target_severity,
         colors = SEV_COLORS, type = "bar",
         hovertemplate = "<b>%{x} — %{fullData.name}</b><br>Collisions: %{y:,}<extra></extra>"
       ) %>%
-        layout(
+        style_plotly(
           barmode = "stack",
-          xaxis = list(title = "Month"),
-          yaxis = list(title = "Recorded Collisions"),
-          legend = list(orientation = "h", x = 0.2, y = -0.22)
+          xaxis = list(title = "Month", showgrid = FALSE),
+          yaxis = list(title = "Recorded Collisions", gridcolor = "#E2E8F0", zeroline = FALSE),
+          legend = list(orientation = "h", x = 0.2, y = -0.22),
+          margin = list(t = 12, b = 55, l = 55, r = 15)
         )
     })
 
@@ -121,15 +157,18 @@ mod_eda_server <- function(id) {
         ungroup()
       plot_ly(
         agg, x = ~hour, y = ~share_pct, color = ~weekend_weekday,
-        colors = c("Weekday" = "#1D4ED8", "Weekend" = "#DC2626"),
+        colors = c("Weekday" = "#2563EB", "Weekend" = "#EF4444"),
         type = "scatter", mode = "lines+markers",
+        line = list(width = 2.8, shape = "spline"),
+        marker = list(size = 6.5),
         hovertemplate = "<b>%{fullData.name} (Hour %{x}:00)</b><br>Share of group: %{y:.2f}%<br>Count: %{customdata:,}<extra></extra>",
         customdata = ~n
       ) %>%
-        layout(
-          xaxis = list(title = "Hour of Day (0–23)", dtick = 3),
-          yaxis = list(title = "Within-Group Share (%)"),
-          legend = list(orientation = "h", x = 0.25, y = -0.22)
+        style_plotly(
+          xaxis = list(title = "Hour of Day (0–23)", dtick = 3, showgrid = FALSE),
+          yaxis = list(title = "Within-Group Share (%)", gridcolor = "#E2E8F0", zeroline = FALSE),
+          legend = list(orientation = "h", x = 0.26, y = -0.22),
+          margin = list(t = 12, b = 55, l = 55, r = 15)
         )
     })
 
@@ -148,11 +187,12 @@ mod_eda_server <- function(id) {
         customdata = ~n,
         hovertemplate = "<b>%{x} — %{fullData.name}</b><br>Conditional Share: %{y:.2f}%<br>Collisions: %{customdata:,}<extra></extra>"
       ) %>%
-        layout(
+        style_plotly(
           barmode = "stack",
-          xaxis = list(title = "Posted Speed Limit"),
-          yaxis = list(title = "Conditional Severity Share (%)", range = c(0, 100)),
-          legend = list(orientation = "h", x = 0.2, y = -0.22)
+          xaxis = list(title = "Posted Speed Limit", showgrid = FALSE),
+          yaxis = list(title = "Conditional Severity Share (%)", range = c(0, 100), gridcolor = "#E2E8F0", zeroline = FALSE),
+          legend = list(orientation = "h", x = 0.2, y = -0.22),
+          margin = list(t = 12, b = 55, l = 55, r = 15)
         )
     })
 
@@ -174,14 +214,18 @@ mod_eda_server <- function(id) {
       agg$grp <- factor(agg$grp, levels = agg$grp)
       plot_ly(
         agg, y = ~grp, x = ~ksi_pct, type = "bar", orientation = "h",
-        marker = list(color = "#0F766E"),
+        marker = list(color = "#0D9488"),
+        text = ~sprintf("%.1f%%", ksi_pct),
+        textposition = "outside",
+        textfont = list(size = 11, color = "#0F172A"),
         customdata = ~paste0(comma(n), " collisions | Fatal: ", sprintf("%.2f%%", fatal_pct)),
         hovertemplate = "<b>%{y}</b><br>Conditional KSI: %{x:.2f}%<br>%{customdata}<extra></extra>"
       ) %>%
-        layout(
-          xaxis = list(title = "Conditional KSI Share (%) Among Recorded Collisions"),
-          yaxis = list(title = ""),
-          margin = list(l = 170, t = 10, b = 40)
+        style_plotly(
+          xaxis = list(title = "Conditional KSI Share (%)", gridcolor = "#E2E8F0", zeroline = FALSE,
+                       range = c(0, max(agg$ksi_pct, na.rm = TRUE) * 1.18)),
+          yaxis = list(title = "", showgrid = FALSE),
+          margin = list(l = 175, r = 30, t = 8, b = 42)
         )
     })
   })

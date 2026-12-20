@@ -10,3 +10,6 @@ models/*.rds
 data/processed/*.rds
 reports/*_cache/
 notebooks/*_cache/
+
+data/processed/cleaned_accidents.csv
+data/raw/uk_stats19_collisions_2023_2025_enriched.csv

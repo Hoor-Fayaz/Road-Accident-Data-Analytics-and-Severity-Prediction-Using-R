@@ -17,6 +17,7 @@ suppressPackageStartupMessages({
   library(plotly)
   library(DT)
   library(sf)
+  library(rnaturalearth)
   library(leaflet)
   library(scales)
   library(recipes)
@@ -75,9 +76,37 @@ TBL_STAT_SPEARMAN    <- read_csv(p_path("outputs/tables/stat_spearman_correlatio
 TBL_STAT_YEARLY      <- read_csv(p_path("outputs/tables/stat_yearly_temporal_comparability.csv"), show_col_types = FALSE)
 
 # ------------------------------------------------------------------------------
-# 3. Precomputed Phase 6 Spatial Bundle
+# 3. Precomputed Phase 6 Spatial Bundle & Offline UK Vector Basemap (No API)
 # ------------------------------------------------------------------------------
 SPATIAL_BUNDLE <- readRDS(p_path("outputs/spatial/phase6_spatial_results.rds"))
+
+BASEMAP_NEIGHBORS_SF <- rnaturalearth::ne_countries(
+  scale = "medium",
+  country = c("Ireland", "France", "Belgium", "Netherlands"),
+  returnclass = "sf"
+) %>% sf::st_transform(4326)
+
+BASEMAP_UK_SF <- rnaturalearth::ne_countries(
+  scale = "medium",
+  country = "United Kingdom",
+  returnclass = "sf"
+) %>% sf::st_transform(4326)
+
+UK_REF_CITIES <- tibble::tribble(
+  ~city,        ~lng,   ~lat,
+  "London",     -0.1276, 51.5072,
+  "Birmingham", -1.8904, 52.4862,
+  "Manchester", -2.2426, 53.4808,
+  "Leeds",      -1.5491, 53.8008,
+  "Glasgow",    -4.2518, 55.8642,
+  "Edinburgh",  -3.1883, 55.9533,
+  "Liverpool",  -2.9916, 53.4084,
+  "Bristol",    -2.5879, 51.4545,
+  "Sheffield",  -1.4701, 53.3811,
+  "Newcastle",  -1.6178, 54.9783,
+  "Cardiff",    -3.1791, 51.4816,
+  "Aberdeen",   -2.0943, 57.1497
+)
 
 # ------------------------------------------------------------------------------
 # 4. Precomputed Phase 7 ML Bundle & Live XGBoost Unweighted Model
@@ -95,17 +124,71 @@ CLASSES              <- c("Slight", "Serious", "Fatal")
 # Color palette (consistent across all modules)
 SEV_COLORS <- c(
   "Slight"  = "#2563EB",
-  "Serious" = "#D97706",
-  "Fatal"   = "#DC2626"
+  "Serious" = "#F59E0B",
+  "Fatal"   = "#EF4444"
 )
 
 LISA_COLORS <- c(
-  "High-High (Concentration Core)"      = "#DC2626",
-  "Low-Low (Sparse Rural Zone)"         = "#2563EB",
+  "High-High (Concentration Core)"      = "#EF4444",
+  "Low-Low (Sparse Rural Zone)"         = "#3B82F6",
   "High-Low (Isolated Local Peak)"      = "#F59E0B",
-  "Low-High (Low-Count Adjoining Peak)" = "#0EA5E9",
+  "Low-High (Low-Count Adjoining Peak)" = "#06B6D4",
   "Not Significant (BH-FDR >= 0.05)"    = "#CBD5E1"
 )
+
+# ------------------------------------------------------------------------------
+# UI & Plotly Theme Helpers (Consistent Modern Design System)
+# ------------------------------------------------------------------------------
+UI_FONT <- "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+
+# Reusable modern KPI stat card
+kpi_card <- function(label, value, subtitle = NULL, badge = NULL,
+                     icon_name = "chart-line", accent = "indigo", pct = NULL) {
+  div(
+    class = paste0("kpi-card kpi-", accent),
+    div(
+      class = "kpi-card-top",
+      div(class = "kpi-icon-wrap", icon(icon_name)),
+      if (!is.null(badge)) span(class = "kpi-badge", badge)
+    ),
+    div(class = "kpi-value", value),
+    div(class = "kpi-label", label),
+    if (!is.null(subtitle)) div(class = "kpi-subtitle", subtitle),
+    if (!is.null(pct)) {
+      div(
+        class = "kpi-progress-track",
+        div(class = "kpi-progress-fill", style = sprintf("width: %.1f%%;", min(100, max(1.5, pct))))
+      )
+    }
+  )
+}
+
+# Reusable clean Plotly styling & toolbar config
+style_plotly <- function(p, margin = NULL, legend = NULL, ...) {
+  args <- list(
+    p,
+    font = list(family = UI_FONT, color = "#334155", size = 12),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor  = "rgba(0,0,0,0)",
+    hoverlabel = list(
+      bgcolor = "#0F172A",
+      bordercolor = "#1E293B",
+      font = list(family = UI_FONT, color = "#F8FAFC", size = 12)
+    ),
+    ...
+  )
+  if (!is.null(margin)) args$margin <- margin
+  if (!is.null(legend)) args$legend <- legend
+  do.call(plotly::layout, args) %>%
+    plotly::config(
+      displaylogo = FALSE,
+      modeBarButtonsToRemove = c(
+        "select2d", "lasso2d", "zoomIn2d", "zoomOut2d",
+        "autoScale2d", "hoverClosestCartesian", "hoverCompareCartesian",
+        "toggleSpikelines"
+      )
+    )
+}
 
 # Live pre-outcome severity prediction helper (Zero retraining, strict pre-outcome inputs)
 predict_collision_severity <- function(input_row_df) {

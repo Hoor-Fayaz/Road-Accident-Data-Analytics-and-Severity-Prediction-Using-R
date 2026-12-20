@@ -8,66 +8,83 @@ mod_prediction_ui <- function(id) {
 
   tagList(
     div(
-      class = "callout-triage",
-      tags$strong("Critical Scope Disclaimer: "),
-      "This tool predicts ", tags$strong("collision severity (Slight, Serious, Fatal) conditional on a police-reported UK STATS19 collision having occurred"),
-      ", using strictly pre-outcome road, environmental, temporal, and vehicle characteristics. ",
-      "It does ", tags$strong("NOT"), " predict the probability that an accident will occur, nor does it use post-outcome variables (such as casualty counts or police attendance)."
+      class = "callout-banner callout-triage",
+      div(class = "callout-icon", icon("triangle-exclamation")),
+      div(
+        tags$strong("Important Note: "),
+        "This tool answers: ", tags$strong("\"IF a road crash happens here, how serious is it likely to be?\""),
+        " It uses only information known ", tags$strong("before"), " the crash outcome (never casualty counts or police attendance). ",
+        "It does ", tags$strong("NOT"), " predict whether a crash will happen."
+      )
     ),
     fluidRow(
       box(
-        title = "Pre-Outcome Collision Characteristics (21 Model Inputs)",
+        title = tagList(icon("sliders"), "Scenario Builder (21 Pre-Outcome Inputs)"),
         status = "primary", width = 6,
-        fluidRow(
-          column(6, actionButton(ns("preset_urban"), "Preset: Urban 30 mph Car Daylight", class = "btn-default btn-sm btn-block")),
-          column(6, actionButton(ns("preset_rural"), "Preset: Rural 60 mph Motorcycle Night", class = "btn-warning btn-sm btn-block"))
+        p(class = "section-helper", "Pick a quick preset or tailor each group below, then click Estimate Conditional Severity."),
+        div(
+          class = "preset-row",
+          actionButton(
+            ns("preset_urban"),
+            tagList(
+              span(class = "preset-btn-title", icon("city"), " Urban Daylight Car"),
+              span(class = "preset-btn-sub", "30 mph · Dry · 16:00 weekday")
+            ),
+            class = "btn-default preset-btn"
+          ),
+          actionButton(
+            ns("preset_rural"),
+            tagList(
+              span(class = "preset-btn-title", icon("moon"), " Rural Night Motorcycle"),
+              span(class = "preset-btn-sub", "60 mph · Unlit · Single bike · 23:00")
+            ),
+            class = "btn-warning preset-btn"
+          )
         ),
-        tags$hr(style = "margin: 10px 0;"),
+
+        div(class = "form-section-title", icon("road"), "Road & Speed"),
         fluidRow(
           column(4, selectInput(ns("speed_limit_clean"), "Speed Limit (mph):", choices = c(20, 30, 40, 50, 60, 70), selected = 30)),
           column(4, selectInput(ns("urban_rural_clean"), "Area Type:", choices = pl$urban_rural_clean, selected = "Urban")),
-          column(4, numericInput(ns("number_of_vehicles"), "Vehicles Involved:", value = 2, min = 1, max = 17, step = 1))
+          column(4, selectInput(ns("first_road_class_clean"), "Road Class:", choices = pl$first_road_class_clean, selected = "A"))
         ),
+        fluidRow(
+          column(6, selectInput(ns("road_type_clean"), "Road Type:", choices = pl$road_type_clean, selected = "Single carriageway")),
+          column(6, selectInput(ns("junction_detail_clean"), "Junction Detail:", choices = pl$junction_detail_clean, selected = "T or staggered junction"))
+        ),
+
+        div(class = "form-section-title", icon("car"), "Vehicle Profile"),
         fluidRow(
           column(6, selectInput(ns("primary_vehicle_type_clean"), "Primary Vehicle Type:",
                                 choices = pl$primary_vehicle_type_clean, selected = "Car / Taxi")),
-          column(6, selectInput(ns("vehicle_age_band"), "Oldest Vehicle Age Band:",
-                                choices = pl$vehicle_age_band, selected = "8-12 Years"))
+          column(3, numericInput(ns("number_of_vehicles"), "Vehicles:", value = 2, min = 1, max = 17, step = 1)),
+          column(3, selectInput(ns("vehicle_age_band"), "Oldest Age:", choices = pl$vehicle_age_band, selected = "8-12 Years"))
         ),
         fluidRow(
-          column(4, checkboxInput(ns("involves_motorcycle"), "Involves Motorcycle", value = FALSE)),
-          column(4, checkboxInput(ns("involves_hgv"), "Involves HGV", value = FALSE)),
-          column(4, checkboxInput(ns("involves_pedal_cycle"), "Involves Pedal Cycle", value = FALSE))
+          column(4, checkboxInput(ns("involves_motorcycle"), "Motorcycle", value = FALSE)),
+          column(4, checkboxInput(ns("involves_hgv"), "HGV", value = FALSE)),
+          column(4, checkboxInput(ns("involves_pedal_cycle"), "Pedal Cycle", value = FALSE))
         ),
+
+        div(class = "form-section-title", icon("cloud-sun"), "Environment & Weather"),
         fluidRow(
-          column(6, selectInput(ns("road_type_clean"), "Road Type:",
-                                choices = pl$road_type_clean, selected = "Single carriageway")),
-          column(6, selectInput(ns("first_road_class_clean"), "Road Class:",
-                                choices = pl$first_road_class_clean, selected = "A"))
+          column(4, selectInput(ns("light_conditions_clean"), "Lighting:", choices = pl$light_conditions_clean, selected = "Daylight")),
+          column(4, selectInput(ns("weather_clean"), "Weather:", choices = pl$weather_clean, selected = "Fine no high winds")),
+          column(4, selectInput(ns("road_surface_clean"), "Road Surface:", choices = pl$road_surface_clean, selected = "Dry"))
         ),
-        fluidRow(
-          column(6, selectInput(ns("light_conditions_clean"), "Lighting Conditions:",
-                                choices = pl$light_conditions_clean, selected = "Daylight")),
-          column(6, selectInput(ns("weather_clean"), "Weather Conditions:",
-                                choices = pl$weather_clean, selected = "Fine no high winds"))
-        ),
-        fluidRow(
-          column(6, selectInput(ns("road_surface_clean"), "Road Surface:",
-                                choices = pl$road_surface_clean, selected = "Dry")),
-          column(6, selectInput(ns("junction_detail_clean"), "Junction Detail:",
-                                choices = pl$junction_detail_clean, selected = "T or staggered junction"))
-        ),
+
+        div(class = "form-section-title", icon("clock"), "Timing"),
         fluidRow(
           column(4, sliderInput(ns("hour"), "Hour of Day:", min = 0, max = 23, value = 16, step = 1)),
           column(4, selectInput(ns("day_of_week_ordered"), "Day of Week:",
                                 choices = c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"),
                                 selected = "Friday")),
-          column(4, selectInput(ns("month_name"), "Month:",
-                                choices = month.name, selected = "October"))
+          column(4, selectInput(ns("month_name"), "Month:", choices = month.name, selected = "October"))
         ),
+
         tags$details(
-          tags$summary(tags$strong("Advanced Site & Junction Controls (Optional)")),
-          tags$br(),
+          class = "advanced-drawer",
+          tags$summary(tagList(icon("gear"), " Advanced Site & Junction Controls (Optional)")),
           fluidRow(
             column(6, selectInput(ns("junction_control_clean"), "Junction Control:",
                                   choices = pl$junction_control_clean, selected = "Give way or uncontrolled")),
@@ -82,32 +99,36 @@ mod_prediction_ui <- function(id) {
                                   choices = pl$carriageway_hazards_clean, selected = "None"))
           )
         ),
+
         tags$br(),
         actionButton(ns("predict_btn"), "Estimate Conditional Severity", icon = icon("calculator"),
                      class = "btn-primary btn-lg btn-block")
       ),
+
       column(
         width = 6,
         box(
-          title = "1. Original XGBoost Predicted Probabilities (Unweighted)",
+          title = tagList(icon("chart-simple"), "1. Predicted Chances (If a Crash Happens)"),
           status = "info", width = 12,
-          p(class = "text-muted", style = "font-size: 12.5px;",
-            "Original predicted probabilities from the unweighted XGBoost model trained on 2023–2024 (no post-hoc calibration model fitted; 2025 holdout empirical Fatal ECE = 0.00078, Log-Loss = 0.589). ",
-            "Compare against 2025 UK base rates: Slight 73.8% | Serious 24.8% | Fatal 1.43%."),
-          plotlyOutput(ns("plot_pred_probs"), height = "240px"),
+          uiOutput(ns("scenario_tags")),
+          p(class = "section-helper",
+            "Predicted chances from our best-calibrated XGBoost model. The dark tick mark shows the 2025 UK average for comparison."),
+          plotlyOutput(ns("plot_pred_probs"), height = "225px"),
           uiOutput(ns("prob_summary_text"))
         ),
         box(
-          title = "2. OOF-Threshold-Adjusted Triage Classification (Decision Boundary)",
+          title = tagList(icon("flag"), "2. Recommended Severity Alert (Adjusted Threshold)"),
           status = "danger", width = 12,
           uiOutput(ns("triage_output_box")),
           div(
-            class = "callout-caution", style = "margin-top: 12px; margin-bottom: 0;",
-            tags$strong("Decision-Rule Distinction: "),
-            sprintf("This triage label applies decision multipliers (Slight = 1.0, Serious = %.1f, Fatal = %.1f) tuned strictly on 2023–2024 out-of-fold predictions to maximize Macro-F1. ",
-                    OOF_MULTS$a_serious, OOF_MULTS$a_fatal),
-            "These multipliers alter only the hard-class decision boundary and do ", tags$strong("not"),
-            " represent probability estimates. Refer to Box 1 above for the original XGBoost predicted probabilities."
+            class = "callout-banner callout-caution", style = "margin-top: 14px; margin-bottom: 0;",
+            div(class = "callout-icon", icon("lightbulb")),
+            div(
+              tags$strong("Why might this label differ from Box 1? "),
+              sprintf("Fatal crashes are very rare (1.4%%), so a normal model almost never predicts Fatal. We boost Serious (×%.1f) and Fatal (×%.1f) only for the final alert label — ",
+                      OOF_MULTS$a_serious, OOF_MULTS$a_fatal),
+              tags$strong("always look at Box 1"), " for the real predicted chances."
+            )
           )
         )
       )
@@ -149,7 +170,6 @@ mod_prediction_server <- function(id) {
       updateSliderInput(session, "hour", value = 23)
     })
 
-    # Compute initial prediction on load and update whenever button is clicked
     pred_result <- eventReactive(input$predict_btn, {
       n_veh <- suppressWarnings(as.numeric(input$number_of_vehicles))
       validate(
@@ -178,25 +198,57 @@ mod_prediction_server <- function(id) {
         day_of_week_ordered        = factor(input$day_of_week_ordered),
         month_name                 = factor(input$month_name)
       )
-      predict_collision_severity(new_obs)
+      res <- predict_collision_severity(new_obs)
+      res$scenario <- list(
+        area = input$urban_rural_clean,
+        speed = paste0(input$speed_limit_clean, " mph"),
+        veh = input$primary_vehicle_type_clean,
+        light = input$light_conditions_clean,
+        time = sprintf("%02d:00", as.integer(input$hour))
+      )
+      res
     }, ignoreNULL = FALSE)
+
+    output$scenario_tags <- renderUI({
+      sc <- pred_result()$scenario
+      if (is.null(sc)) return(NULL)
+      div(
+        class = "scenario-summary-strip",
+        span(class = "scenario-tag", icon("location-dot"), sc$area),
+        span(class = "scenario-tag", icon("gauge-high"), sc$speed),
+        span(class = "scenario-tag", icon("car"), sc$veh),
+        span(class = "scenario-tag", icon("sun"), sc$light),
+        span(class = "scenario-tag", icon("clock"), sc$time)
+      )
+    })
 
     output$plot_pred_probs <- renderPlotly({
       res <- pred_result()
       df_pr <- tibble(
         severity = factor(CLASSES, levels = rev(CLASSES)),
-        prob_pct = 100 * as.numeric(res$probs[rev(CLASSES)])
+        prob_pct = 100 * as.numeric(res$probs[rev(CLASSES)]),
+        base_pct = c(1.43, 24.81, 73.76)
       )
-      plot_ly(
-        df_pr, y = ~severity, x = ~prob_pct, type = "bar", orientation = "h",
-        marker = list(color = unname(SEV_COLORS[as.character(df_pr$severity)])),
-        text = ~sprintf("%.2f%%", prob_pct), textposition = "outside",
-        hovertemplate = "<b>%{y}</b><br>Original XGBoost Predicted Probability: %{x:.2f}%<extra></extra>"
-      ) %>%
-        layout(
-          xaxis = list(title = "Original Conditional Probability (%)", range = c(0, 108)),
-          yaxis = list(title = ""),
-          margin = list(l = 70, r = 35, t = 10, b = 40)
+      plot_ly(df_pr) %>%
+        add_bars(
+          y = ~severity, x = ~prob_pct, orientation = "h",
+          name = "Predicted Probability",
+          marker = list(color = unname(SEV_COLORS[as.character(df_pr$severity)])),
+          text = ~sprintf("%.2f%%", prob_pct), textposition = "outside",
+          textfont = list(size = 12, color = "#0F172A"),
+          hovertemplate = "<b>%{y}</b><br>Predicted Probability: %{x:.2f}%<extra></extra>"
+        ) %>%
+        add_markers(
+          y = ~severity, x = ~base_pct,
+          name = "2025 UK Base Rate",
+          marker = list(color = "#0F172A", size = 10, symbol = "line-ns-open", line = list(width = 2.5, color = "#0F172A")),
+          hovertemplate = "<b>%{y}</b><br>2025 UK Base Rate: %{x:.2f}%<extra></extra>"
+        ) %>%
+        style_plotly(
+          xaxis = list(title = "Original Conditional Probability (%)", range = c(0, 112), gridcolor = "#E2E8F0", zeroline = FALSE),
+          yaxis = list(title = "", showgrid = FALSE),
+          legend = list(orientation = "h", x = 0.14, y = -0.28),
+          margin = list(l = 65, r = 35, t = 8, b = 55)
         )
     })
 
@@ -204,26 +256,47 @@ mod_prediction_server <- function(id) {
       res <- pred_result()
       p <- res$probs
       fatal_lift <- p["Fatal"] / 0.01431
-      div(
-        style = "margin-top: 8px; padding: 10px 14px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;",
-        tags$p(style = "margin-bottom: 4px;",
-               tags$strong("Unadjusted Argmax Class: "), res$default_class,
-               " | ", tags$strong("Fatal Relative Lift vs. 2025 Base Rate (1.43%): "),
-               sprintf("%.2fx", fatal_lift)),
-        tags$p(style = "margin-bottom: 0; font-size: 12.5px; color: #475569;",
-               sprintf("Exact original probabilities: Slight = %.2f%% | Serious = %.2f%% | Fatal = %.2f%%",
-                       100 * p["Slight"], 100 * p["Serious"], 100 * p["Fatal"]))
+      lift_cls <- if (fatal_lift >= 2) "lift-pill" else if (fatal_lift >= 1.1) "lift-pill lift-med" else "lift-pill lift-low"
+      tagList(
+        div(
+          class = "prob-summary-grid",
+          div(class = "prob-mini-card",
+              div(class = "prob-mini-label", "Slight"),
+              div(class = "prob-mini-val", style = "color:#2563EB;", sprintf("%.1f%%", 100 * p["Slight"])),
+              div(class = "prob-mini-base", "Base: 73.8%")),
+          div(class = "prob-mini-card",
+              div(class = "prob-mini-label", "Serious"),
+              div(class = "prob-mini-val", style = "color:#D97706;", sprintf("%.1f%%", 100 * p["Serious"])),
+              div(class = "prob-mini-base", "Base: 24.8%")),
+          div(class = "prob-mini-card",
+              div(class = "prob-mini-label", "Fatal"),
+              div(class = "prob-mini-val", style = "color:#DC2626;", sprintf("%.2f%%", 100 * p["Fatal"])),
+              div(class = "prob-mini-base", "Base: 1.43%"))
+        ),
+        div(
+          class = "prob-lift-bar",
+          span(tags$strong("Highest raw chance: "), res$default_class),
+          span(class = lift_cls, sprintf("Fatal chance: %.2fx UK average", fatal_lift))
+        )
       )
     })
 
     output$triage_output_box <- renderUI({
       res <- pred_result()
       cls <- res$triage_class
+      ic <- if (cls == "Fatal") "triangle-exclamation" else if (cls == "Serious") "kit-medical" else "shield-halved"
+      note <- if (cls == "Fatal") {
+        "Higher-than-usual chance of a Fatal outcome compared with the average crash."
+      } else if (cls == "Serious") {
+        "Higher-than-usual chance of a Serious injury for this scenario."
+      } else {
+        "Below the Serious/Fatal alert bar — most likely a minor injury crash."
+      }
       div(
-        style = "text-align: center; padding: 10px 0;",
-        tags$p(style = "margin-bottom: 8px; font-size: 13.5px; color: #475569;",
-               "OOF-Threshold-Adjusted Hard-Class Triage Decision:"),
-        span(class = paste0("pred-badge pred-", cls), toupper(cls))
+        class = paste0("triage-result-card triage-card-", cls),
+        div(class = "triage-eyebrow", "Adjusted Severity Alert (For Triage)"),
+        span(class = paste0("pred-badge pred-", cls), icon(ic), toupper(cls)),
+        div(class = "triage-caption", note)
       )
     })
   })

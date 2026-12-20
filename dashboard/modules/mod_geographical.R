@@ -1,46 +1,83 @@
 # ==============================================================================
-# Module 4: Geographical & Hotspot Analysis (Leaflet Maps, LISA & Districts)
+# Module 4: Geographical & Hotspot Analysis (Offline Vector Map, LISA & Districts)
 # ==============================================================================
 
 mod_geographical_ui <- function(id) {
   ns <- NS(id)
   tagList(
     div(
-      class = "callout-caution",
-      tags$strong("Spatial Concentration vs. Exposure-Adjusted Risk: "),
-      "All spatial analyses were computed in ", tags$strong("British National Grid (EPSG:27700, planar meters)"),
-      " across a complete Great Britain land hexagonal lattice (3,040 10 km cells including 501 zero-collision cells; 306,696 geocoded collisions). ",
-      "High-High hotspots and DBSCAN clusters reflect ", tags$strong("collision volume concentration"),
-      " (largely tracking urban traffic density), not exposure-adjusted crash danger."
-    ),
-    fluidRow(
-      valueBox("0.7846", "Global Moran's I (10 km Complete Lattice, p=0.001)", icon = icon("globe"), color = "navy", width = 4),
-      valueBox("374 Hexes", "LISA High-High Hotspots (63.78% of GB Collisions)", icon = icon("fire"), color = "red", width = 4),
-      valueBox("0.8087", "Complete-Lattice Spatial Gini Index (All Collisions)", icon = icon("chart-area"), color = "teal", width = 4)
-    ),
-    fluidRow(
-      box(
-        title = "Interactive Great Britain Collision Density & LISA Hotspot Map (10 km Complete Lattice)",
-        status = "primary", width = 12,
-        fluidRow(
-          column(4, radioButtons(
-            ns("map_layer"), "Map Layer:",
-            choices = c(
-              "10 km Collision Density (log10)" = "density",
-              "10 km LISA Clusters (BH-FDR 5%)" = "lisa"
-            ),
-            selected = "lisa", inline = TRUE
-          )),
-          column(4, checkboxInput(ns("show_dbscan"), "Overlay Top 30 DBSCAN Clusters (500 m, minPts = 25)", value = TRUE)),
-          column(4, sliderInput(ns("min_hex_n"), "Minimum Collisions per Hex Cell:", min = 0, max = 500, value = 1, step = 10))
-        ),
-        leafletOutput(ns("map_gb"), height = "520px")
+      class = "callout-banner callout-caution",
+      div(class = "callout-icon", icon("map-pin")),
+      div(
+        tags$strong("How to read this map: "),
+        "We split Great Britain into ", tags$strong("3,040 equal 10 km hexagons"),
+        " (measured in meters using British National Grid). ",
+        "Red hotspots show ", tags$strong("where the most crashes happen"),
+        " — mostly big cities with heavy traffic, ", tags$strong("not"), " necessarily the most dangerous road per car."
       )
     ),
+
+    fluidRow(
+      column(width = 4, kpi_card(
+        label = "Clustering Score (Moran's I)",
+        value = "0.7846",
+        subtitle = "Scale: -1 to +1 (very strong clustering)",
+        badge = "Real pattern (p=0.001)",
+        icon_name = "globe",
+        accent = "indigo"
+      )),
+      column(width = 4, kpi_card(
+        label = "Major Hotspot Areas",
+        value = "374 Hexes",
+        subtitle = "Hold 63.8% of all crashes in GB",
+        badge = "LISA High-High",
+        icon_name = "fire",
+        accent = "red",
+        pct = 63.8
+      )),
+      column(width = 4, kpi_card(
+        label = "Unevenness Score (Gini)",
+        value = "0.8087",
+        subtitle = "0 = evenly spread · 1 = all in one place",
+        badge = "Highly clustered",
+        icon_name = "chart-area",
+        accent = "teal",
+        pct = 80.9
+      ))
+    ),
+
     fluidRow(
       box(
-        title = "ONS Local Authority District Volume & Conditional Severity Composition (353 Districts)",
+        title = tagList(icon("map-location-dot"), "Great Britain Crash Hotspot Map (10 km Grid)"),
+        status = "primary", width = 12,
+        div(
+          class = "map-controls-bar",
+          fluidRow(
+            column(4, radioButtons(
+              ns("map_layer"), "Map Layer:",
+              choices = c(
+                "Crash Volume (Heat)" = "density",
+                "Hotspot Clusters (LISA)" = "lisa"
+              ),
+              selected = "lisa", inline = TRUE
+            )),
+            column(4, div(style = "margin-top: 6px;",
+                          checkboxInput(ns("show_dbscan"), "Show Top 30 Dense Spots (DBSCAN)", value = TRUE),
+                          checkboxInput(ns("show_cities"), "Show major UK city labels", value = TRUE))),
+            column(4, sliderInput(ns("min_hex_n"), "Hide areas with fewer crashes than:", min = 0, max = 500, value = 1, step = 10))
+          )
+        ),
+        leafletOutput(ns("map_gb"), height = "530px"),
+        div(class = "map-tip", icon("circle-check"),
+            "100% offline map — no API key needed. Click any hexagon or yellow dot to see exact crash counts and Serious/Fatal share.")
+      )
+    ),
+
+    fluidRow(
+      box(
+        title = tagList(icon("city"), "Crash Totals by Local District (All 353 Districts)"),
         status = "info", width = 12,
+        p(class = "section-helper", "Search any city or district to compare total crashes vs. Serious/Fatal (KSI) %."),
         DTOutput(ns("tbl_districts"))
       )
     )
@@ -57,12 +94,31 @@ mod_geographical_server <- function(id) {
       sub_sf <- hex_sf %>% filter(total_collisions >= input$min_hex_n)
       validate(need(nrow(sub_sf) > 0, "No hexagonal cells meet the selected minimum collision count."))
 
-      m <- leaflet(sub_sf) %>%
-        addProviderTiles(providers$CartoDB.Positron) %>%
-        setView(lng = -2.2, lat = 54.0, zoom = 6)
+      # Purely local vector basemap from rnaturalearth (no API key / no external tiles)
+      m <- leaflet(options = leafletOptions(minZoom = 5, maxZoom = 12)) %>%
+        setView(lng = -2.3, lat = 54.4, zoom = 6) %>%
+        setMaxBounds(lng1 = -12.5, lat1 = 48.0, lng2 = 5.5, lat2 = 62.0) %>%
+        addPolygons(
+          data = BASEMAP_NEIGHBORS_SF,
+          fillColor = "#EDF2F7", fillOpacity = 0.95,
+          color = "#CBD5E1", weight = 0.9,
+          options = pathOptions(interactive = FALSE)
+        ) %>%
+        addPolygons(
+          data = BASEMAP_UK_SF,
+          fillColor = "#FFFFFF", fillOpacity = 1,
+          color = "#94A3B8", weight = 1.2,
+          options = pathOptions(interactive = FALSE)
+        )
 
       popup_txt <- sprintf(
-        "<b>10 km Hex Cell #%s</b><br/>Total Collisions: <b>%s</b><br/>Fatal: %s | Serious: %s | Slight: %s<br/>Observed Cond. KSI: %s<br/>LISA (FDR 5%%): <b>%s</b>",
+        "<div style='font-family:Inter,sans-serif;font-size:12.5px;line-height:1.45;min-width:190px;'>
+          <div style='font-weight:700;color:#0F172A;font-size:13.5px;margin-bottom:4px;'>10 km Hex Cell #%s</div>
+          <div><b>Total Collisions:</b> %s</div>
+          <div style='color:#475569;font-size:11.5px;'>Fatal: %s · Serious: %s · Slight: %s</div>
+          <div style='margin-top:4px;'><b>Observed Cond. KSI:</b> %s</div>
+          <div><b>LISA (FDR 5%%):</b> %s</div>
+        </div>",
         sub_sf$grid_id,
         comma(sub_sf$total_collisions),
         comma(sub_sf$fatal_collisions),
@@ -76,9 +132,11 @@ mod_geographical_server <- function(id) {
         pal <- colorNumeric(palette = "YlOrRd", domain = hex_sf$log10_total_plus1)
         m <- m %>%
           addPolygons(
+            data = sub_sf,
             fillColor = ~pal(log10_total_plus1),
-            fillOpacity = 0.72, color = "#64748B", weight = 0.35,
-            popup = popup_txt
+            fillOpacity = 0.78, color = "#64748B", weight = 0.35,
+            popup = popup_txt,
+            highlightOptions = highlightOptions(weight = 1.6, color = "#0F172A", fillOpacity = 0.92, bringToFront = FALSE)
           ) %>%
           addLegend(position = "bottomright", pal = pal, values = hex_sf$log10_total_plus1,
                     title = "log10(1 + Collisions)")
@@ -86,9 +144,11 @@ mod_geographical_server <- function(id) {
         pal_lisa <- colorFactor(palette = unname(LISA_COLORS), levels = names(LISA_COLORS))
         m <- m %>%
           addPolygons(
+            data = sub_sf,
             fillColor = ~pal_lisa(lisa_total_cluster),
-            fillOpacity = 0.72, color = "#475569", weight = 0.35,
-            popup = popup_txt
+            fillOpacity = 0.78, color = "#475569", weight = 0.35,
+            popup = popup_txt,
+            highlightOptions = highlightOptions(weight = 1.6, color = "#0F172A", fillOpacity = 0.92, bringToFront = FALSE)
           ) %>%
           addLegend(position = "bottomright", pal = pal_lisa, values = names(LISA_COLORS),
                     title = "LISA Cluster (BH-FDR 5%)")
@@ -96,7 +156,14 @@ mod_geographical_server <- function(id) {
 
       if (isTRUE(input$show_dbscan)) {
         db_popup <- sprintf(
-          "<b>DBSCAN Concentration Rank #%d</b><br/>District: %s (%s)<br/>Collisions: <b>%s</b> (Fatal: %d)<br/>Observed Cond. KSI: %.1f%%<br/>Dominant Speed Limit: %d mph",
+          "<div style='font-family:Inter,sans-serif;font-size:12.5px;line-height:1.45;min-width:195px;'>
+            <div style='font-weight:700;color:#B45309;font-size:13.5px;margin-bottom:4px;'>DBSCAN Cluster Rank #%d</div>
+            <div><b>District:</b> %s</div>
+            <div style='color:#475569;font-size:11.5px;'>%s</div>
+            <div style='margin-top:4px;'><b>Collisions:</b> %s (Fatal: %d)</div>
+            <div><b>Observed Cond. KSI:</b> %.1f%%</div>
+            <div><b>Dominant Speed:</b> %d mph</div>
+          </div>",
           dbscan_df$concentration_rank, dbscan_df$dominant_district, dbscan_df$dominant_police_force,
           comma(dbscan_df$collision_count), dbscan_df$fatal_count,
           dbscan_df$observed_ksi_cond_pct, as.integer(dbscan_df$dominant_speed_limit_mph)
@@ -105,11 +172,35 @@ mod_geographical_server <- function(id) {
           addCircleMarkers(
             data = dbscan_df,
             lng = ~centroid_lon_wgs84, lat = ~centroid_lat_wgs84,
-            radius = ~pmin(14, pmax(5, sqrt(collision_count) / 4.5)),
-            color = "#0F172A", weight = 1.2, fillColor = "#FACC15", fillOpacity = 0.85,
+            radius = ~pmin(14, pmax(5.5, sqrt(collision_count) / 4.5)),
+            color = "#0F172A", weight = 1.4, fillColor = "#FACC15", fillOpacity = 0.92,
             popup = db_popup, group = "Top 30 DBSCAN Clusters"
           )
       }
+
+      if (isTRUE(input$show_cities)) {
+        m <- m %>%
+          addCircleMarkers(
+            data = UK_REF_CITIES,
+            lng = ~lng, lat = ~lat,
+            radius = 2.6, color = "#0F172A", weight = 1,
+            fillColor = "#FFFFFF", fillOpacity = 1,
+            options = pathOptions(interactive = FALSE)
+          ) %>%
+          addLabelOnlyMarkers(
+            data = UK_REF_CITIES,
+            lng = ~lng, lat = ~lat,
+            label = ~city,
+            labelOptions = labelOptions(
+              noHide = TRUE,
+              direction = "top",
+              offset = c(0, -4),
+              textOnly = FALSE,
+              className = "city-ref-label"
+            )
+          )
+      }
+
       m
     })
 

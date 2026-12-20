@@ -6,33 +6,56 @@ mod_ml_ui <- function(id) {
   ns <- NS(id)
   tagList(
     div(
-      class = "callout-scope",
-      tags$strong("Multi-Objective Model Evaluation (Untouched 2025 Holdout, n = 101,525; B = 2,000 Bootstrap CIs): "),
-      "No single model is universally best across all criteria: ",
-      tags$strong("XGBoost (Unweighted + OOF Threshold)"), " leads overall Macro-F1 (0.432); ",
-      tags$strong("XGBoost (Weighted, γ=0.75)"), " leads Balanced Accuracy (0.473, 30.2% Fatal Recall); ",
-      tags$strong("XGBoost (Inside-Fold Downsampled)"), " leads non-trivial Fatal Precision (13.0%); and ",
-      tags$strong("XGBoost (Unweighted)"), " leads probability calibration (Log-Loss = 0.589, Fatal ECE = 0.00078) and ranking (Fatal PR-AUC = 0.0722, Macro ROC-AUC = 0.712)."
+      class = "callout-banner callout-scope",
+      div(class = "callout-icon", icon("trophy")),
+      div(
+        tags$strong("How we tested (no peeking!): "),
+        "All models trained on ", tags$strong("2023–2024"), " (205,185 crashes) and tested once on unseen ",
+        tags$strong("2025"), " data (101,525 crashes). Different models win different goals — pick the one that fits your need below."
+      )
     ),
+
+    div(
+      class = "mini-kpi-strip",
+      div(class = "mini-kpi-pill",
+          div(class = "mini-pill-tag", "Best Overall Balance"),
+          div(class = "mini-pill-val", "0.432"),
+          div(class = "mini-pill-sub", "Macro-F1 · XGBoost + Threshold")),
+      div(class = "mini-kpi-pill",
+          div(class = "mini-pill-tag", "Catches Most Fatal"),
+          div(class = "mini-pill-val", "0.473"),
+          div(class = "mini-pill-sub", "Balanced Acc · Weighted XGBoost")),
+      div(class = "mini-kpi-pill",
+          div(class = "mini-pill-tag", "Fewest False Alarms"),
+          div(class = "mini-pill-val", "13.0%"),
+          div(class = "mini-pill-sub", "Fatal Precision · Downsampled XGB")),
+      div(class = "mini-kpi-pill",
+          div(class = "mini-pill-tag", "Most Reliable Odds"),
+          div(class = "mini-pill-val", "0.589"),
+          div(class = "mini-pill-sub", "Log-Loss (lower = better)"))
+    ),
+
     fluidRow(
       box(
-        title = "2025 Holdout Model Performance Comparison (95% Bootstrap CIs, B = 2,000)",
+        title = tagList(icon("ranking-star"), "Model Leaderboard (Unseen 2025 Crashes)"),
         status = "primary", width = 7,
-        selectInput(ns("metric_sel"), "Select Evaluation Metric:",
+        p(class = "section-helper", "Pick a score to see which model performs best (with 95% error bars)."),
+        selectInput(ns("metric_sel"), "Score to compare:",
                     choices = c(
-                      "Macro-F1 (3-Class)"                = "macro_f1",
-                      "Balanced Accuracy"                 = "balanced_accuracy",
-                      "Fatal PR-AUC (Prev = 0.0143)"      = "fatal_pr_auc",
-                      "Serious PR-AUC (Prev = 0.2481)"    = "serious_pr_auc",
-                      "Macro OvR ROC-AUC"                 = "macro_roc_auc",
-                      "Multiclass Log-Loss (Lower=Better)"= "log_loss"
+                      "Macro-F1 (Balance across all 3 severities)" = "macro_f1",
+                      "Balanced Accuracy (Fair to rare Fatal)"     = "balanced_accuracy",
+                      "Fatal PR-AUC (Finding rare Fatal crashes)"  = "fatal_pr_auc",
+                      "Serious PR-AUC (Finding Serious crashes)"   = "serious_pr_auc",
+                      "Macro ROC-AUC (Overall ranking quality)"    = "macro_roc_auc",
+                      "Log-Loss (Lower = better odds)"             = "log_loss"
                     ), selected = "macro_f1"),
         plotlyOutput(ns("plot_ml_comp"), height = "340px")
       ),
       box(
-        title = "Row-Normalized Confusion Matrix (Untouched 2025 Test Set)",
+        title = tagList(icon("border-all"), "What Did the Model Guess? (Confusion Matrix)"),
         status = "danger", width = 5,
-        selectInput(ns("cm_model"), "Select Model:",
+        p(class = "section-helper", "Left-to-right diagonal = correct guesses (% of each true severity)."),
+        selectInput(ns("cm_model"), "Pick a model:",
                     choices = unique(ML_BUNDLE$cm_2025$model),
                     selected = "XGBoost (Unweighted + OOF Threshold)"),
         plotlyOutput(ns("plot_cm"), height = "340px")
@@ -40,25 +63,27 @@ mod_ml_ui <- function(id) {
     ),
     fluidRow(
       box(
-        title = "Feature Importance (Predictive Associations — Not Causal Effects)",
+        title = tagList(icon("wand-magic-sparkles"), "Which Factors Matter Most?"),
         status = "success", width = 6,
-        radioButtons(ns("imp_type"), "Importance Method:",
-                     choices = c("XGBoost Exact TreeSHAP (Fatal vs Serious)" = "shap",
-                                 "Random Forest (ranger) Permutation"        = "ranger"),
+        p(class = "section-helper", "Longer bar = stronger push on the model's prediction (not direct cause)."),
+        radioButtons(ns("imp_type"), "View by:",
+                     choices = c("XGBoost SHAP (Fatal vs Serious)" = "shap",
+                                 "Random Forest Importance"        = "ranger"),
                      selected = "shap", inline = TRUE),
         plotlyOutput(ns("plot_imp"), height = "340px")
       ),
       box(
-        title = "Probability Calibration Curves on Untouched 2025 Test Set",
+        title = tagList(icon("chart-line"), "Can We Trust the Percentages? (Calibration)"),
         status = "warning", width = 6,
-        radioButtons(ns("cal_class"), "Severity Class:",
+        p(class = "section-helper", "Closer to the dashed diagonal line = more trustworthy predicted chances."),
+        radioButtons(ns("cal_class"), "Severity:",
                      choices = c("Fatal", "Serious", "Slight"), selected = "Fatal", inline = TRUE),
         plotlyOutput(ns("plot_cal"), height = "340px")
       )
     ),
     fluidRow(
       box(
-        title = "Complete 2025 Holdout Evaluation Table (All 10 Models & Baselines)",
+        title = tagList(icon("table"), "All 10 Models & Baselines (Full 2025 Scores)"),
         status = "info", width = 12,
         DTOutput(ns("tbl_ml_summary"))
       )
@@ -93,20 +118,28 @@ mod_ml_server <- function(id) {
         hi <- df_p[[ci_map[[mcol]][2]]]
         plot_ly(
           df_p, y = ~model, x = ~val, type = "scatter", mode = "markers",
-          marker = list(color = "#1D4ED8", size = 10),
-          error_x = list(type = "data", symmetric = FALSE, array = hi - df_p$val, arrayminus = df_p$val - lo, color = "#475569"),
+          marker = list(color = "#2563EB", size = 10.5, line = list(color = "#FFFFFF", width = 1.5)),
+          error_x = list(type = "data", symmetric = FALSE, array = hi - df_p$val, arrayminus = df_p$val - lo,
+                         color = "#475569", thickness = 2),
           hovertemplate = "<b>%{y}</b><br>Estimate: %{x:.4f}<extra></extra>"
         ) %>%
-          layout(xaxis = list(title = mcol), yaxis = list(title = ""), margin = list(l = 220, t = 10))
+          style_plotly(
+            xaxis = list(title = mcol, gridcolor = "#E2E8F0", zeroline = FALSE),
+            yaxis = list(title = "", gridcolor = "#F1F5F9"),
+            margin = list(l = 225, r = 20, t = 8, b = 45)
+          )
       } else {
-        df_p_ll <- df_p %>% filter(val < 5) # Exclude clipped 9.06 majority log-loss so trained models are readable
+        df_p_ll <- df_p %>% filter(val < 5)
         plot_ly(
           df_p_ll, y = ~model, x = ~val, type = "bar", orientation = "h",
-          marker = list(color = "#0F766E"),
+          marker = list(color = "#0D9488"),
           hovertemplate = "<b>%{y}</b><br>Log-Loss: %{x:.4f}<extra></extra>"
         ) %>%
-          layout(xaxis = list(title = "Multiclass Log-Loss (Lower = Better; Majority Baseline = 9.064 omitted for scale)"),
-                 yaxis = list(title = ""), margin = list(l = 220, t = 10))
+          style_plotly(
+            xaxis = list(title = "Multiclass Log-Loss (Lower = Better; Majority Baseline = 9.064 omitted)", gridcolor = "#E2E8F0", zeroline = FALSE),
+            yaxis = list(title = "", showgrid = FALSE),
+            margin = list(l = 225, r = 20, t = 8, b = 45)
+          )
       }
     })
 
@@ -121,14 +154,14 @@ mod_ml_server <- function(id) {
       plot_ly(
         sub_cm, x = ~predicted, y = ~actual, z = ~row_pct,
         type = "heatmap", zmin = 0, zmax = 100,
-        colorscale = list(c(0, "#F1F5F9"), c(1, "#1E3A8A")),
+        colorscale = list(c(0, "#EFF6FF"), c(0.5, "#60A5FA"), c(1, "#1E3A8A")),
         text = ~txt, texttemplate = "%{text}",
-        hovertemplate = "<b>Actual %{y} -> Predicted %{x}</b><br>Row Share: %{z:.2f}%<extra></extra>"
+        hovertemplate = "<b>Actual %{y} → Predicted %{x}</b><br>Row Share: %{z:.2f}%<extra></extra>"
       ) %>%
-        layout(
-          xaxis = list(title = "Predicted Severity"),
-          yaxis = list(title = "Observed STATS19 Severity"),
-          margin = list(t = 15, b = 45, l = 70)
+        style_plotly(
+          xaxis = list(title = "Predicted Severity", showgrid = FALSE),
+          yaxis = list(title = "Observed STATS19 Severity", showgrid = FALSE),
+          margin = list(t = 14, b = 45, l = 75, r = 15)
         )
     })
 
@@ -140,14 +173,14 @@ mod_ml_server <- function(id) {
           mutate(lbl = str_replace_all(feature, "_clean$", "") %>% str_replace_all("_", " ") %>% str_to_title())
         top12$lbl <- factor(top12$lbl, levels = rev(top12$lbl))
         plot_ly(top12) %>%
-          add_bars(y = ~lbl, x = ~shap_fatal, name = "Fatal Mean |SHAP|", orientation = "h", marker = list(color = "#DC2626")) %>%
-          add_bars(y = ~lbl, x = ~shap_serious, name = "Serious Mean |SHAP|", orientation = "h", marker = list(color = "#D97706")) %>%
-          layout(
+          add_bars(y = ~lbl, x = ~shap_fatal, name = "Fatal Mean |SHAP|", orientation = "h", marker = list(color = "#EF4444")) %>%
+          add_bars(y = ~lbl, x = ~shap_serious, name = "Serious Mean |SHAP|", orientation = "h", marker = list(color = "#F59E0B")) %>%
+          style_plotly(
             barmode = "group",
-            xaxis = list(title = "Mean |TreeSHAP| (Conditional Log-Odds Scale)"),
-            yaxis = list(title = ""),
-            legend = list(orientation = "h", x = 0.15, y = -0.22),
-            margin = list(l = 160, t = 10, b = 55)
+            xaxis = list(title = "Mean |TreeSHAP| (Conditional Log-Odds Scale)", gridcolor = "#E2E8F0", zeroline = FALSE),
+            yaxis = list(title = "", showgrid = FALSE),
+            legend = list(orientation = "h", x = 0.14, y = -0.22),
+            margin = list(l = 165, r = 18, t = 8, b = 55)
           )
       } else {
         top12 <- imp_df %>%
@@ -157,13 +190,13 @@ mod_ml_server <- function(id) {
         top12$lbl <- factor(top12$lbl, levels = rev(top12$lbl))
         plot_ly(
           top12, y = ~lbl, x = ~ranger_perm_importance, type = "bar", orientation = "h",
-          marker = list(color = "#0F766E"),
+          marker = list(color = "#0D9488"),
           hovertemplate = "<b>%{y}</b><br>Permutation Importance: %{x:.5f}<extra></extra>"
         ) %>%
-          layout(
-            xaxis = list(title = "Random Forest (ranger) Permutation Importance"),
-            yaxis = list(title = ""),
-            margin = list(l = 160, t = 10, b = 40)
+          style_plotly(
+            xaxis = list(title = "Random Forest (ranger) Permutation Importance", gridcolor = "#E2E8F0", zeroline = FALSE),
+            yaxis = list(title = "", showgrid = FALSE),
+            margin = list(l = 165, r = 18, t = 8, b = 45)
           )
       }
     })
@@ -174,15 +207,17 @@ mod_ml_server <- function(id) {
       plot_ly(
         sub_cal, x = ~mean_pred, y = ~obs_rate, color = ~model,
         type = "scatter", mode = "lines+markers",
+        line = list(width = 2.4),
+        marker = list(size = 6.5),
         hovertemplate = "<b>%{fullData.name}</b><br>Mean Pred Prob: %{x:.4f}<br>Observed Freq: %{y:.4f}<extra></extra>"
       ) %>%
-        layout(
-          xaxis = list(title = "Mean Predicted Probability (10 Quantile Bins)", range = c(0, max_xy)),
-          yaxis = list(title = "Observed Empirical Frequency", range = c(0, max_xy)),
+        style_plotly(
+          xaxis = list(title = "Mean Predicted Probability (10 Quantile Bins)", range = c(0, max_xy), gridcolor = "#E2E8F0"),
+          yaxis = list(title = "Observed Empirical Frequency", range = c(0, max_xy), gridcolor = "#E2E8F0"),
           shapes = list(list(type = "line", x0 = 0, x1 = max_xy, y0 = 0, y1 = max_xy,
-                             line = list(dash = "dash", color = "#334155"))),
+                             line = list(dash = "dash", color = "#334155", width = 1.5))),
           legend = list(orientation = "h", x = 0, y = -0.25),
-          margin = list(t = 10, b = 75)
+          margin = list(t = 8, b = 75, l = 55, r = 15)
         )
     })
 

@@ -5,62 +5,104 @@
 mod_overview_ui <- function(id) {
   ns <- NS(id)
   tagList(
+    # Quick-Jump Navigation Strip
     div(
-      class = "callout-scope",
-      tags$strong("Dataset Scope & Interpretation: "),
-      "This platform analyzes ", tags$strong("306,710 police-reported personal-injury road collisions"),
-      " across Great Britain from the official UK Department for Transport (DfT) STATS19 Open Dataset (2023–2025). ",
-      "All counts reflect recorded collisions without traffic-volume, vehicle-kilometre, or population exposure denominators; ",
-      "high counts indicate collision concentration, not exposure-adjusted road-safety risk."
+      class = "quick-jump-strip",
+      span(class = "quick-jump-label", "Quick jump"),
+      actionButton(ns("jump_eda"), tagList(icon("chart-column"), "Explore Patterns"), class = "quick-jump-btn"),
+      actionButton(ns("jump_map"), tagList(icon("map-location-dot"), "Hotspot Map"), class = "quick-jump-btn"),
+      actionButton(ns("jump_ml"), tagList(icon("brain"), "Compare Models"), class = "quick-jump-btn"),
+      actionButton(ns("jump_pred"), tagList(icon("bolt"), "Try Estimator"), class = "quick-jump-btn primary-jump")
     ),
+
+    div(
+      class = "callout-banner callout-scope",
+      div(class = "callout-icon", icon("circle-info")),
+      div(
+        tags$strong("What this project studies: "),
+        tags$strong("306,710 real police-reported road crashes"),
+        " in Great Britain from the UK Government (DfT STATS19, 2023–2025). ",
+        tags$strong("Important note: "),
+        "These are crash counts only (we don't have traffic volume), so busy cities have more crashes simply because more cars drive there."
+      )
+    ),
+
     fluidRow(
-      valueBoxOutput(ns("kpi_total"), width = 3),
-      valueBoxOutput(ns("kpi_fatal"), width = 3),
-      valueBoxOutput(ns("kpi_serious"), width = 3),
-      valueBoxOutput(ns("kpi_slight"), width = 3)
+      column(width = 3, uiOutput(ns("kpi_total"))),
+      column(width = 3, uiOutput(ns("kpi_fatal"))),
+      column(width = 3, uiOutput(ns("kpi_serious"))),
+      column(width = 3, uiOutput(ns("kpi_slight")))
     ),
+
     fluidRow(
       box(
-        title = "Collision Severity Distribution (2023–2025)",
+        title = tagList(icon("chart-pie"), "Crash Severity Breakdown (2023–2025)"),
         status = "primary", solidHeader = FALSE, width = 5,
+        p(class = "section-helper", "3 in 4 crashes are Slight; Fatal crashes are rare (about 1.5% of all crashes)."),
         plotlyOutput(ns("plot_severity_dist"), height = "340px")
       ),
       box(
-        title = "Annual Recorded Collisions & Conditional KSI Share (2023–2025)",
+        title = tagList(icon("chart-line"), "Yearly Crashes & Serious/Fatal Share (2023–2025)"),
         status = "info", solidHeader = FALSE, width = 7,
+        p(class = "section-helper", "Bars = total crashes per year. Red line = % of crashes that were Serious or Fatal (KSI)."),
         plotlyOutput(ns("plot_yearly_trend"), height = "340px")
       )
     ),
+
     fluidRow(
       box(
-        title = "Key Analytical Findings Across Phases 3–7",
+        title = tagList(icon("lightbulb"), "Main Takeaways"),
         status = "success", solidHeader = FALSE, width = 12,
         fluidRow(
           column(
             width = 4,
-            tags$h4(tags$strong("Temporal & Environmental Patterns")),
-            tags$ul(
-              tags$li("Peak collision volume occurs during afternoon weekday commutes (15:00–18:00), whereas conditional Fatal/Serious shares peak during late-night/early-morning darkness (00:00–05:00)."),
-              tags$li("Rural and 60–70 mph speed zones exhibit substantially higher conditional Fatal and KSI proportions than urban 20–30 mph zones."),
-              tags$li("The 2024 STATS19 modernization increased 'Unknown' junction-detail codes (2.30% -> 8.01%) alongside a +1.90 pp rise in Serious share (2023–2024 vs. 2025); Fatal share stayed flat (1.46% -> 1.49% -> 1.43%).")
+            div(
+              class = "finding-card",
+              div(
+                class = "finding-head",
+                div(class = "finding-icon fi-blue", icon("clock")),
+                tags$h4(class = "finding-title", "When & Where It's Worse")
+              ),
+              tags$ul(
+                class = "finding-list",
+                tags$li("Most crashes happen at afternoon rush hour ", span(class = "metric-chip", "3–6 PM"), ", but the deadliest crashes happen late at night ", span(class = "metric-chip", "12–5 AM"), "."),
+                tags$li("Fast rural roads (", span(class = "metric-chip", "60–70 mph"), ") have a much higher share of Fatal/Serious crashes than slow city roads (20–30 mph)."),
+                tags$li("Fatal share stayed nearly flat (", span(class = "metric-chip", "1.46% → 1.43%"), "); Serious rose slightly after the 2024 UK reporting update.")
+              )
             )
           ),
           column(
             width = 4,
-            tags$h4(tags$strong("Statistical & Spatial Concentration")),
-            tags$ul(
-              tags$li("All primary pre-outcome categorical associations with severity are statistically significant under family-wise BH-FDR (p < 0.001), though individual Cramér's V effect sizes are modest (V <= 0.101)."),
-              tags$li("Complete Great Britain 10 km hexagonal lattice (3,040 land cells, EPSG:27700) shows strong spatial autocorrelation (Global Moran's I = 0.7846, p = 0.001)."),
-              tags$li("374 LISA High-High hotspot hexagons hold 63.78% of all recorded collisions (complete-lattice Gini = 0.8087), reflecting urban traffic concentration.")
+            div(
+              class = "finding-card",
+              div(
+                class = "finding-head",
+                div(class = "finding-icon fi-teal", icon("location-crosshairs")),
+                tags$h4(class = "finding-title", "Stats & Hotspots")
+              ),
+              tags$ul(
+                class = "finding-list",
+                tags$li("All tested factors are statistically real (", span(class = "metric-chip", "p < 0.001"), "), but no single factor alone explains severity (", span(class = "metric-chip", "V ≤ 0.10"), ")."),
+                tags$li("Crashes strongly cluster together in cities (Moran's I = ", span(class = "metric-chip", "0.78"), ", close to 1 = strong clustering)."),
+                tags$li("Just ", span(class = "metric-chip", "374"), " hotspot zones hold ", span(class = "metric-chip", "63.8%"), " of all crashes in Great Britain (mostly big cities).")
+              )
             )
           ),
           column(
             width = 4,
-            tags$h4(tags$strong("Predictive Modeling (Untouched 2025 Holdout)")),
-            tags$ul(
-              tags$li("Trained strictly on 2023–2024 (205,185 rows) with 21 pre-outcome predictors (0 leakage) and tested once on 2025 (101,525 rows) with B = 2,000 bootstrap CIs."),
-              tags$li("XGBoost (Unweighted) delivers the best probability calibration (Log-Loss = 0.589, Fatal ECE = 0.00078) and ranking (Fatal PR-AUC = 0.0722, 5.05x prevalence; Macro ROC-AUC = 0.712)."),
-              tags$li("Pairing unweighted XGBoost with 2023–2024 OOF decision multipliers (1.0 / 2.4 / 12.0) achieves the highest Macro-F1 (0.432), while XGBoost (Weighted, gamma = 0.75) achieves the highest Balanced Accuracy (0.473, 30.2% Fatal recall).")
+            div(
+              class = "finding-card",
+              div(
+                class = "finding-head",
+                div(class = "finding-icon fi-indigo", icon("microchip")),
+                tags$h4(class = "finding-title", "Machine Learning (2025 Test)")
+              ),
+              tags$ul(
+                class = "finding-list",
+                tags$li("Trained on 2023–2024 using ", span(class = "metric-chip", "21"), " before-crash inputs (no cheating/leakage), then tested once on unseen 2025 data."),
+                tags$li("XGBoost gives the most accurate probability estimates (error < ", span(class = "metric-chip", "0.1%"), " for Fatal; Log-Loss = ", span(class = "metric-chip", "0.589"), ")."),
+                tags$li("Because Fatal crashes are rare, lowering the warning bar boosts overall balance (Macro-F1 = ", span(class = "metric-chip", "0.432"), ") and catches more severe cases.")
+              )
             )
           )
         )
@@ -69,8 +111,15 @@ mod_overview_ui <- function(id) {
   )
 }
 
-mod_overview_server <- function(id) {
+mod_overview_server <- function(id, parent_session = NULL) {
   moduleServer(id, function(input, output, session) {
+    if (!is.null(parent_session)) {
+      observeEvent(input$jump_eda,  updateTabItems(parent_session, "sidebar_tabs", selected = "eda"))
+      observeEvent(input$jump_map,  updateTabItems(parent_session, "sidebar_tabs", selected = "geographical"))
+      observeEvent(input$jump_ml,   updateTabItems(parent_session, "sidebar_tabs", selected = "ml"))
+      observeEvent(input$jump_pred, updateTabItems(parent_session, "sidebar_tabs", selected = "prediction"))
+    }
+
     sev_counts <- ACCIDENTS_EDA %>%
       count(target_severity) %>%
       mutate(pct = 100 * n / sum(n))
@@ -80,20 +129,53 @@ mod_overview_server <- function(id) {
     n_ser <- sev_counts$n[sev_counts$target_severity == "Serious"]
     n_sli <- sev_counts$n[sev_counts$target_severity == "Slight"]
 
-    output$kpi_total <- renderValueBox({
-      valueBox(comma(n_tot), "Total Recorded Collisions (2023–2025)", icon = icon("car-burst"), color = "navy")
+    pct_fat <- 100 * n_fat / n_tot
+    pct_ser <- 100 * n_ser / n_tot
+    pct_sli <- 100 * n_sli / n_tot
+
+    output$kpi_total <- renderUI({
+      kpi_card(
+        label = "Total Road Crashes",
+        value = comma(n_tot),
+        subtitle = "Great Britain · 2023–2025",
+        badge = "All records",
+        icon_name = "car-burst",
+        accent = "indigo",
+        pct = 100
+      )
     })
-    output$kpi_fatal <- renderValueBox({
-      valueBox(sprintf("%s (%.2f%%)", comma(n_fat), 100 * n_fat / n_tot),
-               "Fatal Collisions", icon = icon("triangle-exclamation"), color = "red")
+    output$kpi_fatal <- renderUI({
+      kpi_card(
+        label = "Fatal Crashes",
+        value = comma(n_fat),
+        subtitle = "Rare, but most critical",
+        badge = sprintf("%.2f%% share", pct_fat),
+        icon_name = "triangle-exclamation",
+        accent = "red",
+        pct = pct_fat
+      )
     })
-    output$kpi_serious <- renderValueBox({
-      valueBox(sprintf("%s (%.2f%%)", comma(n_ser), 100 * n_ser / n_tot),
-               "Serious Collisions", icon = icon("kit-medical"), color = "yellow")
+    output$kpi_serious <- renderUI({
+      kpi_card(
+        label = "Serious Crashes",
+        value = comma(n_ser),
+        subtitle = "Serious injury reported",
+        badge = sprintf("%.2f%% share", pct_ser),
+        icon_name = "kit-medical",
+        accent = "amber",
+        pct = pct_ser
+      )
     })
-    output$kpi_slight <- renderValueBox({
-      valueBox(sprintf("%s (%.2f%%)", comma(n_sli), 100 * n_sli / n_tot),
-               "Slight Collisions", icon = icon("shield-halved"), color = "blue")
+    output$kpi_slight <- renderUI({
+      kpi_card(
+        label = "Slight Crashes",
+        value = comma(n_sli),
+        subtitle = "Minor injury (most common)",
+        badge = sprintf("%.2f%% share", pct_sli),
+        icon_name = "shield-halved",
+        accent = "blue",
+        pct = pct_sli
+      )
     })
 
     output$plot_severity_dist <- renderPlotly({
@@ -102,15 +184,26 @@ mod_overview_server <- function(id) {
         labels = ~target_severity,
         values = ~n,
         type = "pie",
-        hole = 0.52,
+        hole = 0.62,
         textinfo = "label+percent",
-        hovertemplate = "<b>%{label}</b><br>Collisions: %{value:,}<br>Share: %{percent}<extra></extra>",
-        marker = list(colors = unname(SEV_COLORS[as.character(sev_counts$target_severity)]))
+        textposition = "outside",
+        hovertemplate = "<b>%{label}</b><br>Crashes: %{value:,}<br>Share: %{percent}<extra></extra>",
+        marker = list(
+          colors = unname(SEV_COLORS[as.character(sev_counts$target_severity)]),
+          line = list(color = "#FFFFFF", width = 2.5)
+        )
       ) %>%
-        layout(
+        style_plotly(
           showlegend = TRUE,
-          legend = list(orientation = "h", x = 0.15, y = -0.05),
-          margin = list(t = 15, b = 35, l = 10, r = 10)
+          legend = list(orientation = "h", x = 0.14, y = -0.06),
+          margin = list(t = 22, b = 38, l = 18, r = 18),
+          annotations = list(
+            list(
+              text = sprintf("<b>%.1fK</b><br><span style='font-size:11px;color:#64748B;'>Crashes</span>", n_tot / 1000),
+              x = 0.5, y = 0.5, font = list(size = 20, color = "#0F172A"),
+              showarrow = FALSE
+            )
+          )
         )
     })
 
@@ -125,23 +218,28 @@ mod_overview_server <- function(id) {
         )
       plot_ly(yr_df) %>%
         add_bars(
-          x = ~factor(year), y = ~total, name = "Total Recorded Collisions",
+          x = ~factor(year), y = ~total, name = "Total Crashes",
+          width = 0.52,
           marker = list(color = "#1E3A8A"),
-          hovertemplate = "<b>Year %{x}</b><br>Collisions: %{y:,}<extra></extra>"
+          hovertemplate = "<b>Year %{x}</b><br>Crashes: %{y:,}<extra></extra>"
         ) %>%
         add_trace(
-          x = ~factor(year), y = ~ksi_pct, name = "Conditional KSI Share (%)",
-          type = "scatter", mode = "lines+markers",
-          yaxis = "y2", line = list(color = "#DC2626", width = 3),
-          marker = list(color = "#DC2626", size = 9),
-          hovertemplate = "<b>Year %{x}</b><br>Conditional KSI: %{y:.2f}%<extra></extra>"
+          x = ~factor(year), y = ~ksi_pct, name = "Serious + Fatal (%)",
+          type = "scatter", mode = "lines+markers+text",
+          text = ~sprintf("%.1f%%", ksi_pct),
+          textposition = "top center",
+          textfont = list(size = 11.5, color = "#DC2626"),
+          yaxis = "y2",
+          line = list(color = "#EF4444", width = 3),
+          marker = list(color = "#FFFFFF", size = 10, line = list(color = "#EF4444", width = 3)),
+          hovertemplate = "<b>Year %{x}</b><br>Serious + Fatal: %{y:.2f}%<extra></extra>"
         ) %>%
-        layout(
-          xaxis = list(title = "Collision Year"),
-          yaxis = list(title = "Recorded Collisions", range = c(0, 120000)),
-          yaxis2 = list(title = "Conditional KSI Share (%)", overlaying = "y", side = "right", range = c(0, 32)),
-          legend = list(orientation = "h", x = 0.1, y = -0.18),
-          margin = list(t = 15, b = 55, l = 60, r = 60)
+        style_plotly(
+          xaxis = list(title = "Year", showgrid = FALSE),
+          yaxis = list(title = "Total Crashes", range = c(0, 125000), gridcolor = "#E2E8F0", zeroline = FALSE),
+          yaxis2 = list(title = "Serious + Fatal Share (%)", overlaying = "y", side = "right", range = c(0, 34), showgrid = FALSE),
+          legend = list(orientation = "h", x = 0.16, y = -0.18),
+          margin = list(t = 20, b = 55, l = 65, r = 60)
         )
     })
   })
