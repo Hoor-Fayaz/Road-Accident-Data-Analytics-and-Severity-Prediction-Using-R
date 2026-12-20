@@ -1,142 +1,336 @@
-# Road Accident Data Analytics, Statistical Risk Assessment and Predictive Modeling System
+# Road Accident Data Analytics & Severity Prediction
 
-A **100% Pure-R Data Science Platform** analyzing **306,710 police-reported personal-injury road collisions** in Great Britain (2023–2025) from the official **UK Department for Transport (DfT) STATS19 Open Dataset**.
+[![R](https://img.shields.io/badge/R-4.4%2B-276DC3?logo=r&logoColor=white)](https://www.r-project.org/)
+[![Shiny](https://img.shields.io/badge/R%20Shiny-Interactive-75AADB?logo=rstudio&logoColor=white)](dashboard/)
+[![Data](https://img.shields.io/badge/DfT-STATS19-0B5CAD)](https://www.data.gov.uk/dataset/cb7ae6f0-4be6-4935-9277-47e5ce24a11f/road-safety-data)
+[![License](https://img.shields.io/badge/License-OGL%20v3.0-4CAF50)](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+[![Status](https://img.shields.io/badge/Status-Complete-success)](#-headline-results)
 
-> **Project Transformation Note:** This repository was completely transformed from a legacy Python/YOLOv8/CNN CCTV computer-vision prototype into a genuine pure-R structured-data analytics, statistical inference, spatial econometrics, machine learning, and interactive R Shiny system. Zero Python, OpenCV, TensorFlow, PyTorch, or image/video processing code exists in this project.
+**A 100% R analytics platform** for 306,710 police-reported road collisions across Great Britain (2023–2025), combining exploratory analysis, statistical inference, spatial hotspot detection, machine learning, and live severity estimation.
 
----
-
-## Key Objectives & Scientific Scope
-
-1. **Data Acquisition & Cleaning:** Harmonize multi-year UK DfT STATS19 collision and vehicle records (`2023–2025`) with the official `2025` Excel Data Guide, resolving structural missingness and preventing data leakage while preserving 100% of original records (`306,710` rows).
-2. **Exploratory & Statistical Analysis:** Quantify temporal, environmental, road-geometry, and vehicle patterns using family-wise **Benjamini–Hochberg FDR** hypothesis tests, Cramér's $V$ effect sizes, 95% conditional proportion-difference CIs, and Spearman rank correlations.
-3. **Projected Spatial Econometrics:** Conduct `EPSG:27700` (British National Grid, planar meters) spatial autocorrelation (`Global Moran's I`, `LISA` BH-FDR 5%), complete-lattice Gini concentration, and projected `DBSCAN` sensitivity analysis across Great Britain.
-4. **Leakage-Free Predictive Modeling:** Train and compare pure-R multi-class severity models (`Multinomial Logistic`, `Decision Tree`, `Random Forest (ranger)`, `XGBoost`) strictly on `2023–2024` (`205,185` rows) with `21` pre-outcome predictors, evaluated once on the untouched `2025` holdout (`101,525` rows) with `B = 2,000` stratified bootstrap 95% CIs and exact TreeSHAP interpretability.
-5. **Interactive R Shiny Dashboard & Automated Reporting:** Deliver a 7-page modular R Shiny application and a self-contained R Markdown HTML analytical report.
-
-> **Methodological Guardrails:**
-> - **Conditional Severity Only:** Models estimate collision severity (`Slight`, `Serious`, `Fatal`) *conditional on a police-reported collision having occurred*—not whether an accident will occur.
-> - **Concentration ≠ Exposure-Adjusted Risk:** STATS19 lacks traffic-volume, vehicle-kilometre, or population-at-risk denominators; high collision counts indicate volume concentration, not exposure-adjusted road danger.
-> - **Association ≠ Causation:** Statistical tests, Cramér's $V$, Odds Ratios, and TreeSHAP values represent predictive/statistical associations, not causal intervention effects.
+<p>
+  <a href="reports/final_analytical_report.html"><strong>Open the full analytical report</strong></a>
+  &nbsp;•&nbsp;
+  <a href="outputs/figures/phase6_interactive_hotspot_map.html"><strong>Explore the interactive hotspot map</strong></a>
+  &nbsp;•&nbsp;
+  <a href="#-launch-the-dashboard"><strong>Run the Shiny dashboard</strong></a>
+</p>
 
 ---
 
-## Dataset Provenance & License
+## <span id="contents"></span>Contents
 
-- **Source:** UK Department for Transport (DfT) Road Safety Open Data — STATS19 Collision & Vehicle tables (`2023`, `2024`, `2025`) + official `2025` Excel Data Guide (`data/external/dft-road-casualty-statistics-road-safety-open-dataset-data-guide-2025.xlsx`).
-- **License:** Open Government Licence v3.0 (OGL v3.0).
-- **Verified Immutability Checksums:**
-  - `data/raw/uk_stats19_collisions_2023_2025_enriched.csv`: MD5 `c76b8e8001631355369365a41d703994`
-  - `data/processed/cleaned_accidents.csv`: MD5 `9e523a3f08fee5d011894862e35a2893`
+- [Project at a glance](#-project-at-a-glance)
+- [Visual highlights](#-visual-highlights)
+- [Headline results](#-headline-results)
+- [Interactive dashboard](#-interactive-dashboard)
+- [Quick start](#-quick-start)
+- [Project map](#-project-map)
+- [Methodology](#-methodology)
+- [Data and provenance](#-data-and-provenance)
+- [Validation](#-validation)
 
 ---
 
-## Project Structure
+## 🔎 Project at a glance
 
-```text
-.
-├── Road_Accident_Analytics.Rproj        # RStudio Project file
-├── requirements.R                       # Installs & verifies all 44 pure-R packages
-├── main.R                               # Project entry point (launch dashboard / render report)
-├── README.md                            # Project documentation
-├── data/
-│   ├── raw/                             # Immutable STATS19 raw CSVs & provenance manifest
-│   ├── processed/                       # Immutable cleaned dataset (cleaned_accidents.csv/.rds)
-│   └── external/                        # Official 2025 DfT STATS19 Excel Data Guide
-├── R/
-│   ├── schema_config.R                  # Configurable column mapping & schema definitions
-│   ├── data_import.R                    # Phase 2: STATS19 import & harmonization
-│   ├── data_cleaning.R                  # Phase 3: Cleaning, feature engineering & leakage manifest
-│   ├── exploratory_analysis.R           # Phase 4: Comprehensive EDA tables & Figures 01-15
-│   ├── statistical_analysis.R           # Phase 5: Hypothesis tests, BH-FDR, CIs & Figures 16-20
-│   ├── geographical_analysis.R          # Phase 6: EPSG:27700 Moran's I, LISA, DBSCAN & Figures 21-25
-│   ├── predictive_modeling.R            # Phase 7: 2023-2024 5-fold CV & model training
-│   └── model_evaluation.R               # Phase 7: Untouched 2025 evaluation, B=2,000 CIs, SHAP & Figures 26-31
-├── dashboard/
-│   ├── app.R                            # Shiny entrypoint
-│   ├── global.R                         # One-time efficient loader for data, spatial & ML bundles
-│   ├── ui.R                             # 7-page shinydashboard UI
-│   ├── server.R                         # Module wiring
-│   ├── www/custom.css                   # Custom slate-navy styling
-│   └── modules/                         # 7 modular Shiny page files (mod_*.R)
-├── models/                              # Saved .rds models, recipes & phase7_dashboard_bundle.rds
-├── outputs/
-│   ├── tables/                          # 60 analytical CSV tables across Phases 2-7
-│   ├── figures/                         # 31 publication-quality 300-DPI figures + interactive HTML map
-│   └── spatial/                         # Cached phase6_spatial_results.rds
-└── reports/
-    ├── final_analytical_report.Rmd      # Phase 9: Comprehensive R Markdown report
-    ├── final_analytical_report.html     # Rendered self-contained HTML analytical report
-    └── phase4..8_*.md                   # Detailed phase-by-phase technical reports
+| | |
+|---|---|
+| **Dataset** | UK DfT STATS19 Collision and Vehicle tables |
+| **Coverage** | 2023–2025 · Great Britain |
+| **Records** | 306,710 collisions · 79 cleaned columns |
+| **Model split** | 205,185 training rows · 101,525 untouched 2025 rows |
+| **Primary approach** | Leakage-controlled multiclass classification |
+| **Tech stack** | R · tidyverse · XGBoost · ranger · sf · Shiny · Plotly |
+
+```mermaid
+flowchart LR
+    A[Raw STATS19<br/>2023-2025] --> B[Clean & Harmonize]
+    B --> C[EDA]
+    B --> D[Statistics]
+    B --> E[Spatial Analysis]
+    C --> F[Analytical Outputs]
+    D --> F
+    E --> F
+    B --> G[Leakage-Controlled ML]
+    G --> H[2025 Holdout Evaluation]
+    H --> I[Shiny Dashboard]
+    F --> J[HTML Report]
 ```
 
----
-
-## Interactive R Shiny Dashboard (7 Pages)
-
-1. **Overview:** KPI summary (`306,710` collisions; `1.46%` Fatal, `23.54%` Serious, `75.00%` Slight), severity distribution, 2023–2025 trends, and executive findings.
-2. **Exploratory Data Analysis:** Dynamic 7-dimension filtering (`Year`, `Month`, `Urban/Rural`, `Road Type`, `Weather`, `Lighting`, `Primary Vehicle Type`) updating 4 interactive Plotly charts.
-3. **Statistical Analysis:** Cramér's $V$ effect sizes, 5-variable Spearman heatmap, conditional KSI proportion-difference 95% CIs, and family-filtered BH-FDR master table.
-4. **Geographical & Hotspots:** Interactive Leaflet map of the `3,040`-cell complete Great Britain `10 km` hexagonal lattice (`LISA BH-FDR 5%` and `log10 Collision Density`), Top 30 DBSCAN overlay, and `353`-district ONS table.
-5. **Machine Learning:** Untouched `2025` model comparison (`B = 2,000` bootstrap CIs), interactive row-normalized confusion matrices, `XGBoost` exact TreeSHAP vs. `ranger` permutation importance, and probability calibration curves.
-6. **Severity Prediction:** Strict 21-feature pre-outcome collision estimator displaying **(1) Original XGBoost Predicted Probabilities (Unweighted)** strictly separate from **(2) OOF-Threshold-Adjusted Triage Classification (`1.0 / 2.4 / 12.0`)**.
-7. **Data & Methodology:** STATS19 OGL v3.0 attribution, limitations, downloadable CSV summaries, and searchable cleaning, missingness, dictionary, and 79-column leakage audit tables.
+> **What this project predicts:** collision severity (`Slight`, `Serious`, `Fatal`) **conditional on an already reported collision**. It does not estimate accident occurrence or exposure-adjusted road risk.
 
 ---
 
-## Requirements & Installation
+## 🖼️ Visual highlights
 
-- **R:** Version `4.4+` recommended (developed and verified on **`R 4.6.1`**).
-- **RStudio:** Recommended for opening `Road_Accident_Analytics.Rproj`.
-- **Install & Verify All 44 Required R Packages:**
+<details open>
+<summary><strong>Model comparison on the untouched 2025 holdout</strong></summary>
+
+<a href="outputs/figures/26_ml_model_comparison_2025.png">
+  <img src="outputs/figures/26_ml_model_comparison_2025.png" alt="2025 machine learning model comparison" width="920">
+</a>
+
+</details>
+
+<details>
+<summary><strong>Confusion matrices</strong></summary>
+
+<a href="outputs/figures/27_ml_confusion_matrices_2025.png">
+  <img src="outputs/figures/27_ml_confusion_matrices_2025.png" alt="2025 model confusion matrices" width="920">
+</a>
+
+</details>
+
+<details>
+<summary><strong>Spatial hotspots</strong></summary>
+
+<a href="outputs/figures/21_bng_hex_lisa_collision_clusters.png">
+  <img src="outputs/figures/21_bng_hex_lisa_collision_clusters.png" alt="British National Grid LISA collision clusters" width="920">
+</a>
+
+</details>
+
+<details>
+<summary><strong>Explore all 31 generated figures</strong></summary>
+
+Use the links below to jump to a complete [interactive hotspot map](outputs/figures/phase6_interactive_hotspot_map.html), [HTML analytical report](reports/final_analytical_report.html), or browse the numbered outputs:
+
+- [01–10 · Temporal, environmental and road patterns](outputs/figures/)
+- [11–15 · Vehicles and geography](outputs/figures/)
+- [16–20 · Statistical analysis](outputs/figures/)
+- [21–25 · Spatial econometrics](outputs/figures/)
+- [26–31 · Predictive modeling](outputs/figures/)
+
+</details>
+
+---
+
+## <span id="-headline-results"></span>📈 Headline results
+
+Evaluated once on the untouched 2025 holdout (`n = 101,525`) with 2,000-stratified bootstrap 95% confidence intervals.
+
+| Goal | Leading configuration | Result |
+|---|---|---|
+| Overall Macro-F1 | XGBoost, unweighted + OOF threshold | **0.432** `[0.427, 0.437]` |
+| Fatal recall / balanced accuracy | XGBoost, weighted | **30.2%** fatal recall; balanced accuracy **0.473** |
+| Fatal precision | XGBoost, inside-fold 6:4:1 downsampling | **13.0%** at 9.1% fatal recall |
+| Probability estimation | XGBoost, unweighted | Log-loss **0.589** · Fatal PR-AUC **0.0722** |
+| Ranking discrimination | XGBoost, unweighted | Macro ROC-AUC **0.712** |
+
+<details>
+<summary><strong>View the full model comparison</strong></summary>
+
+| Model | Accuracy | Balanced accuracy | Macro-F1 |
+|---|---:|---:|---:|
+| Majority baseline | 0.738 | 0.333 | 0.283 |
+| Multinomial logistic (weighted) | 0.655 | 0.449 | 0.397 |
+| Decision tree (weighted) | 0.646 | 0.460 | 0.400 |
+| Random forest (weighted) | 0.686 | 0.416 | 0.416 |
+| XGBoost (weighted) | 0.657 | 0.473 | 0.420 |
+| XGBoost (inside-fold downsampled) | 0.701 | 0.416 | 0.423 |
+| **XGBoost (unweighted + OOF threshold)** | 0.678 | 0.443 | **0.432** |
+
+</details>
+
+---
+
+## 🧭 Interactive dashboard
+
+The Shiny app contains seven linked pages:
+
+<details open>
+<summary><strong>1 · Overview</strong></summary>
+
+Dataset KPIs, severity mix, yearly and monthly trends, and executive findings.
+
+</details>
+
+<details>
+<summary><strong>2 · Exploratory analysis</strong></summary>
+
+Filter by year, month, urban/rural context, road type, weather, lighting and vehicle type.
+
+</details>
+
+<details>
+<summary><strong>3 · Statistical analysis</strong></summary>
+
+Cramér's V, Spearman correlations, proportion-difference confidence intervals and BH-FDR results.
+
+</details>
+
+<details>
+<summary><strong>4 · Geographical hotspots</strong></summary>
+
+Interactive Leaflet mapping, LISA clusters, DBSCAN hotspots and district-level summaries.
+
+</details>
+
+<details>
+<summary><strong>5 · Machine learning</strong></summary>
+
+Bootstrap model comparison, confusion matrices, SHAP/permutation importance and calibration curves.
+
+</details>
+
+<details>
+<summary><strong>6 · Severity prediction</strong></summary>
+
+Create a collision scenario from 21 pre-outcome features and compare original XGBoost probabilities with an explicitly separated triage classification.
+
+</details>
+
+<details>
+<summary><strong>7 · Data & methodology</strong></summary>
+
+Data dictionary, cleaning log, leakage audit, limitations and downloadable analytical summaries.
+
+</details>
+
+---
+
+## 🚀 Quick start
+
+### <span id="-launch-the-dashboard"></span>Launch the dashboard
+
+<details open>
+<summary><strong>R / RStudio</strong></summary>
 
 ```r
+# Run once
 source("requirements.R")
-```
 
-*(Packages include `dplyr`, `tidyr`, `readr`, `readxl`, `ggplot2`, `plotly`, `cowplot`, `car`, `corrplot`, `caret`, `recipes`, `yardstick`, `nnet`, `rpart`, `rpart.plot`, `randomForest`, `ranger`, `xgboost`, `pROC`, `sf`, `spdep`, `dbscan`, `FNN`, `rnaturalearth`, `leaflet`, `shiny`, `shinydashboard`, `DT`, `rmarkdown`, `knitr`, `testthat`.)*
-
----
-
-## Execution Instructions
-
-### 1. Launch the Interactive R Shiny Dashboard (Recommended)
-From **R / RStudio** (in project root):
-```r
+# Recommended
 shiny::runApp("dashboard")
-# or via main.R:
+
+# Or use the project entry point
 source("main.R")
 launch_dashboard()
 ```
-From **Windows PowerShell**:
+
+</details>
+
+<details>
+<summary><strong>Command line</strong></summary>
+
+```bash
+Rscript main.R --dashboard
+Rscript main.R --report
+Rscript main.R --check
+Rscript tests/test_pipeline.R
+```
+
+</details>
+
+<details>
+<summary><strong>Windows PowerShell</strong></summary>
+
 ```powershell
 & "C:\Program Files\R\R-4.6.1\bin\Rscript.exe" main.R --dashboard
-```
-
-### 2. Render the Automated Analytical Report (HTML)
-From **R / RStudio**:
-```r
-source("main.R")
-render_final_report()
-```
-From **Windows PowerShell**:
-```powershell
 & "C:\Program Files\R\R-4.6.1\bin\Rscript.exe" main.R --report
-```
-Output: `reports/final_analytical_report.html`
-
-### 3. Verify Project Integrity & Dataset Checksums
-```powershell
 & "C:\Program Files\R\R-4.6.1\bin\Rscript.exe" main.R --check
 ```
 
+</details>
+
+**Requirements:** R 4.4+ recommended (developed and verified with R 4.6.1). RStudio is optional but recommended.
+
+<details>
+<summary><strong>From a fresh clone</strong></summary>
+
+```bash
+git clone https://github.com/Hoor-Fayaz/Road-Accident-Data-Analytics-and-Severity-Prediction-Using-R.git
+cd Road-Accident-Data-Analytics-and-Severity-Prediction-Using-R
+Rscript -e 'source("requirements.R")'
+Rscript main.R --dashboard
+```
+
+</details>
+
 ---
 
-## Key Headline Results (Untouched 2025 Holdout, `n = 101,525`)
+## 📁 Project map
 
-| Objective | Leading Model | 2025 Performance (`B = 2,000` 95% CI) |
-|---|---|---|
-| **Overall Macro-F1** | `XGBoost (Unweighted + OOF Threshold)` | `0.432` `[0.427, 0.437]` |
-| **Fatal Recall / Balanced Accuracy** | `XGBoost (Weighted, γ = 0.75)` | `30.2%` Fatal recall (`7.1%` prec); Balanced Acc `0.473` `[0.465, 0.480]` |
-| **Non-Trivial Fatal Precision** | `XGBoost (Inside-Fold Downsampled 6:4:1)` | `13.0%` Fatal precision (`9.1×` prevalence) at `9.1%` recall |
-| **Original Probability Estimation & Ranking** | `XGBoost (Unweighted)` | `Log-Loss = 0.589`, `Fatal ECE = 0.00078`, `Fatal PR-AUC = 0.0722` (`5.05×` prev), `Macro ROC-AUC = 0.712` |
+<details open>
+<summary><strong>Click to inspect the repository structure</strong></summary>
+
+```text
+.
+├── R/                     # Import, cleaning, EDA, statistics, spatial and ML pipelines
+├── dashboard/             # Modular 7-page Shiny application
+├── data/
+│   ├── raw/               # Immutable DfT source data and provenance manifest
+│   ├── external/          # Official STATS19 data guide
+│   └── processed/         # Cleaned CSV/RDS artifacts
+├── models/                # Saved recipes and trained model bundles
+├── outputs/
+│   ├── tables/            # CSV analytical results
+│   ├── figures/           # 31 PNG figures and interactive HTML map
+│   └── spatial/           # Cached spatial analysis results
+├── reports/               # R Markdown source, HTML report and phase reports
+├── tests/test_pipeline.R  # End-to-end regression checks
+├── main.R                 # Dashboard, report and integrity commands
+└── requirements.R         # Package installation and verification
+```
+
+</details>
+
+---
+
+## 🧪 Methodology
+
+- **Cleaning:** Harmonized collision and vehicle records, documented missingness, and blocked post-outcome features.
+- **EDA:** Temporal, environmental, road-geometry and vehicle-type patterns.
+- **Inference:** Benjamini–Hochberg FDR, Cramér's V, proportion-difference confidence intervals and Spearman correlations.
+- **Spatial analysis:** EPSG:27700 British National Grid, Global Moran's I, LISA, Gini concentration and projected DBSCAN.
+- **Machine learning:** 2023–2024 training, 5-fold cross-validation, untouched 2025 holdout and 2,000-replicate bootstrap intervals.
+- **Interpretation:** Exact TreeSHAP where available, permutation importance and model calibration diagnostics.
+
+<details>
+<summary><strong>Methodological guardrails</strong></summary>
+
+- Collision severity is conditional on a police-reported incident occurring.
+- STATS19 has no traffic-volume or vehicle-kilometre denominator, so hotspot counts are not exposure-adjusted risk.
+- Statistical associations, odds ratios and SHAP values do not establish causal effects.
+- Holdout results are descriptive of the STATS19 2025 release, not a validated real-time safety intervention.
+
+</details>
+
+---
+
+## 🗂️ Data and provenance
+
+- **Source:** UK Department for Transport, STATS19 Collision and Vehicle tables for 2023–2025.
+- **Guide:** Official 2025 Excel data guide in `data/external/`.
+- **License:** Open Government Licence v3.0.
+- **Raw source:** `data/raw/`
+- **Provenance:** `data/raw/dataset_provenance_manifest.csv`
+
+<details>
+<summary><strong>Verified dataset checksums</strong></summary>
+
+| Artifact | MD5 |
+|---|---|
+| Raw enriched collision data | `c76b8e8001631355369365a41d703994` |
+| Cleaned accident data | `9e523a3f08fee5d011894862e35a2893` |
+
+</details>
+
+---
+
+## ✅ Validation
+
+Run the complete integration suite from the project root:
+
+```bash
+Rscript tests/test_pipeline.R
+```
+
+The suite checks repository structure, package availability, immutable checksums, model and spatial artifacts, Shiny modules, live prediction behavior and rendered report output.
+
+---
+
+## Licence
+
+Source code in this repository is published for educational and analytical use. The underlying DfT/STATS19 data is licensed under the **Open Government Licence v3.0**.
